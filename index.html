@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كاسيت — Cassette Player</title>
-<meta name="description" content="كاسيت: مشغل صوتيات وفيديو بروح الثمانينات لأندرويد — يشغّل كل الصيغ، ترجمة احترافية، شبكة وبث للتلفزيون. من تطوير محمد حسين.">
+<meta name="description" content="كاسيت: مشغل صوتيات وفيديو بروح الثمانينات لأندرويد والويندوز — يشغّل كل الصيغ، ترجمة احترافية، شبكة وبث للتلفزيون. من تطوير محمد حسين.">
 <meta property="og:title" content="كاسيت — Cassette Player">
 <meta property="og:description" content="مشغل صوتيات وفيديو ريترو لأندرويد: كاسيت للصوت، VHS للفيديو، وكل الصيغ.">
 <meta name="theme-color" content="#1b1a1f">
@@ -441,15 +441,18 @@ footer .links a{text-decoration:none;background:#1f1e25;border:1px solid var(--l
 <script>
 (function(){
   // ---- language ----
-  var lang = 'ar';
-  try { lang = localStorage.getItem('cassette-lang') || 'ar'; } catch(e) {}
+  // ?lang=en / ?lang=ar first, then the visitor's own choice, then the browser's language.
+  var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+  var saved = null;
+  try { saved = localStorage.getItem('cassette-lang'); } catch(e) {}
+  var lang = q || saved || ((navigator.language || 'ar').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
   function applyLang(l){
     lang = l;
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-ar]').forEach(function(el){ el.textContent = el.getAttribute('data-' + l); });
     document.getElementById('lang').textContent = l === 'ar' ? 'English' : 'العربية';
-    document.title = l === 'ar' ? 'كاسيت — Cassette Player' : 'Cassette — Retro Media Player for Android';
+    document.title = l === 'ar' ? 'كاسيت — Cassette Player' : 'Cassette — Retro Media Player for Android and Windows';
     try { localStorage.setItem('cassette-lang', l); } catch(e) {}
     renderFiles();
   }
