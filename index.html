@@ -4,446 +4,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كاسيت — Cassette Player</title>
-<meta name="description" content="كاسيت: مشغل صوتيات وفيديو بروح الثمانينات لأندرويد والويندوز — يشغّل كل الصيغ، ترجمة احترافية، شبكة وبث للتلفزيون. من تطوير محمد حسين.">
+<meta name="description" content="كاسيت: مشغّل صوت وفيديو بشكل زمان للأندرويد والويندوز. بيشغّل تقريبًا كل الصيغ، بترجمة وشبكة وبث للتلفزيون. مجاني ومن غير إعلانات. من تطوير محمد حسين.">
 <meta property="og:title" content="كاسيت — Cassette Player">
-<meta property="og:description" content="مشغل صوتيات وفيديو ريترو لأندرويد: كاسيت للصوت، VHS للفيديو، وكل الصيغ.">
-<meta name="theme-color" content="#1b1a1f">
+<meta property="og:description" content="مشغّل صوت وفيديو بشكل زمان للأندرويد والويندوز. مجاني ومن غير إعلانات.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iegy.net/mp/">
+<meta property="og:image" content="https://iegy.net/mp/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2B71F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%23b8262f'/%3E%3Cpath d='M54 35V26' stroke='%232e2e33' stroke-width='3'/%3E%3Ccircle cx='54' cy='24' r='4' fill='%23f08a24'/%3E%3Crect x='19' y='35' width='70' height='46' rx='8' fill='%237c8a3e'/%3E%3Crect x='26' y='40' width='56' height='36' rx='4' fill='%2315201a'/%3E%3Crect x='34.5' y='46' width='39' height='23' rx='2.5' fill='%23f1eee8'/%3E%3Crect x='37.5' y='48' width='33' height='9' fill='%23c8323b'/%3E%3Crect x='41.4' y='56.5' width='25.2' height='5.2' rx='2.6' fill='%232a2420'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;800&family=VT323&family=Permanent+Marker&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{
-  --bg:#141318; --bg2:#1b1a1f; --ink:#f1eee8; --muted:#a6a1b2; --amber:#f2a93b; --red:#b8262f; --red2:#7e151c;
-  --panel:#c9c7e2; --panel2:#9c9abe; --green:#7cff6b; --shell:#f1eee8; --card:#1f1e25; --line:#2e2d35;
+@font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Rakkas";font-weight:400;font-display:swap;src:url(fonts/rakkas-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alexandria";font-weight:100 900;font-display:swap;src:url(fonts/alexandria-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Alexandria";font-weight:100 900;font-display:swap;src:url(fonts/alexandria-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--yolk:#F2B71F;--ink:#2A1233;--red:#C9252D;--teal:#0E5A5C;--paper:#FFF3D6;--wood:#8A4320;--side:max(8%,34px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--yolk);color:var(--ink);font:400 17px/1.8 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+h1,h2,h3,.end{font-family:Rakkas,Alexandria,serif;font-weight:400}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.dark :focus-visible,.dark:focus-visible{outline-color:var(--yolk)}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;background:var(--ink);color:var(--paper);padding:10px 18px;z-index:9}
+.skip:focus{top:12px}
+
+/* the loose tape */
+.rb{width:100%;overflow:visible;pointer-events:none}
+.rb path{fill:none;vector-effect:non-scaling-stroke}
+.b1{stroke:var(--ink);stroke-width:36}.b2{stroke:#7A3B1F;stroke-width:28}.b3{stroke:#C77A45;stroke-width:2}
+.bridge{height:clamp(150px,17vw,240px)}
+.run{position:absolute;inset:0;height:100%}
+
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:19px;line-height:1.5;padding:13px 20px;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--paper);color:var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:var(--paper)}
+.btn.teal{background:var(--teal);color:var(--paper)}
+
+/* poster */
+header{position:relative;padding:0 max(5%,24px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,#E2851A 34%,transparent 36%);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse 46% 48% at 50% 66%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 46% 48% at 50% 66%,#000 20%,transparent 100%)}
+nav{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(11px,2.4vw,32px);padding:22px 0;font-weight:600;font-size:clamp(15px,1.25vw,17px)}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav .logo{margin-inline-end:auto;padding:0}
+nav button{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:6px;font-weight:600}
+h1{position:relative;text-align:center;font-size:clamp(130px,24vw,345px);line-height:1.05;text-shadow:.022em .022em 0 var(--red)}
+:lang(en) h1{font-size:clamp(76px,18vw,270px);line-height:1.2}
+.poster{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px 48px;margin-top:clamp(0px,1.2vw,18px)}
+.poster>div{flex:1 1 260px;max-width:340px}
+.poster>svg{flex:0 1 640px;min-width:0;width:100%;transform:rotate(-4deg);overflow:visible}
+.lead{font-size:22px;line-height:1.7;font-weight:600}
+.lead+p{margin-top:14px}
+.cta{display:flex;flex-direction:column;gap:16px}
+.cta .btn:first-child{font-size:21px}
+.meta{font-weight:600}
+.first{height:clamp(150px,18vw,260px);margin-top:-34px}
+
+/* side A: the inlay card */
+.a{position:relative;padding:0 var(--side) 24px}
+.card{position:relative;display:flex;flex-wrap:wrap;border:5px solid var(--ink);background:var(--paper);box-shadow:12px 12px 0 var(--ink)}
+.cover{flex:1 1 300px;background:var(--red);color:var(--paper);padding:40px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-inline-end:3px dashed var(--ink)}
+.cover h2{font-size:clamp(64px,7vw,104px);line-height:1.05;text-shadow:.03em .03em 0 var(--ink)}
+.cover svg{width:100%;max-width:330px;align-self:center}
+.cover p{font-size:21px;font-weight:600;line-height:1.7}
+.spine{flex:0 0 74px;background:var(--teal);color:var(--paper);border-inline-end:3px dashed var(--ink);display:flex;align-items:center;justify-content:center;font:400 34px/1 Rakkas,serif}
+.spine span{writing-mode:vertical-rl}
+.tracks{flex:3 1 460px;min-width:0;padding:40px clamp(20px,3.4vw,52px);font-size:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-content:space-between;gap:36px 48px}
+.tracks h3{font-size:36px;line-height:1.3;color:#B01C24;margin-bottom:8px}
+.tracks li,.tv-text li{padding:9px 0;border-bottom:2px dotted var(--ink)}
+.tracks li:last-child{border:0}
+
+/* side B: the television */
+.b{position:relative;background:var(--teal);color:var(--paper);padding:84px var(--side) 0}
+.b h2{position:relative;font-size:clamp(64px,9vw,132px);line-height:1.05;color:var(--yolk);text-shadow:.03em .03em 0 var(--ink);margin-bottom:36px}
+.row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:40px 64px}
+.set{flex:1 1 500px;min-width:0;max-width:720px;background:var(--wood);border:6px solid var(--ink);border-radius:26px;box-shadow:12px 12px 0 var(--ink);padding:clamp(12px,2vw,26px);display:flex;flex-wrap:wrap;gap:20px}
+.screen{flex:1 1 280px;min-width:0;position:relative;border:6px solid var(--ink);border-radius:42px/34px;overflow:hidden;aspect-ratio:4/3;background:#F08A3C}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(42,18,51,.16) 0 2px,transparent 2px 5px)}
+.screen p{position:absolute;inset:auto 0 5%;z-index:1;padding:0 8%;text-align:center;font-weight:800;font-size:clamp(14px,1.3vw,18px);line-height:1.5;color:#FFE36B;text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink)}
+.screen.zap svg{animation:zap .28s steps(4)}
+@keyframes zap{0%{transform:translateY(-40%) skewX(12deg);filter:grayscale(1) contrast(2)}60%{transform:translateY(12%) skewX(-6deg)}100%{transform:none}}
+.knobs{flex:1 1 132px;display:flex;flex-wrap:wrap;align-content:center;gap:10px}
+.knobs button{flex:1 1 110px;min-height:50px;font-weight:800;border:4px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.knobs button[aria-pressed=true]{background:var(--yolk);box-shadow:inset 0 4px 0 #B9820A;transform:translateY(4px)}
+.tv-text{flex:1 1 320px;min-width:0}
+.tv-text h3{font-size:clamp(38px,4vw,56px);line-height:1.25;margin-bottom:12px}
+.tv-text li{font-size:19px;padding:12px 0;border-color:#8FC4BE}
+.b-end{background:var(--teal);margin-top:-1px}
+
+/* shelf */
+.shelf{position:relative;background:var(--paper);padding:84px var(--side) 96px}
+.in{position:relative}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 64px}
+.shelf h2,.get h2{font-size:clamp(54px,7vw,100px);line-height:1.1}
+.head p{flex:0 1 470px;font-size:19px}
+.tapes{display:flex;justify-content:center;gap:20px;margin-top:44px;padding:0 12px}
+.tapes svg{flex:1 1 140px;min-width:0;max-width:210px;transition:transform .25s}
+.tapes svg:hover{transform:translateY(-16px) rotate(-2deg)}
+.plank{height:22px;background:var(--wood);border:5px solid var(--ink);box-shadow:0 12px 0 var(--ink)}
+.engines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px;margin-top:64px}
+.engines div{display:flex;gap:20px;align-items:start}
+.engines b{flex:none;font-weight:800;font-size:24px;background:var(--yolk);border:4px solid var(--ink);padding:6px 16px}
+.engines div+div b{background:var(--red);color:var(--paper)}
+
+details{border:4px solid var(--ink)}
+summary{cursor:pointer;font-weight:800;font-size:19px;padding:14px 20px;min-height:44px}
+.all{margin-top:56px;background:#fff}
+.all[open] summary{background:var(--ink);color:var(--paper)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 44px;padding:28px clamp(18px,3vw,36px) 36px;font-size:16px}
+.list h3{font-size:28px;line-height:1.4;color:#B01C24}
+.list li{padding:5px 0}
+
+/* download */
+.get{position:relative;background:var(--red);color:var(--paper);padding:84px var(--side) 40px}
+.get h2{text-shadow:.03em .03em 0 var(--ink);margin-bottom:40px}
+.boxes{display:flex;flex-wrap:wrap;gap:32px}
+.box{flex:1 1 380px;min-width:0;color:var(--ink);background:var(--yolk);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:32px;display:flex;flex-direction:column;gap:18px;font-size:18px}
+.box+.box{background:var(--paper)}
+.box h3{font-size:46px;line-height:1.2}
+.box ol{padding-inline-start:24px;flex:1}
+.box ol li{padding:6px 0}
+.box>div{flex:1}
+.box>div p+p{margin-top:12px;font-size:16px}
+.also{flex:none!important;display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
+.also a{padding:8px 0}
+.files{margin-top:40px;color:var(--ink);background:var(--paper)}
+.files a{display:flex;justify-content:space-between;gap:16px;padding:12px 20px;border-top:2px dotted var(--ink);text-decoration:none}
+.files a:hover{background:var(--yolk)}
+.files b{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.files small{display:block;font-size:15px}
+.files a>span:last-child{flex:none;direction:ltr}
+.note{margin-top:28px;font-weight:600}
+.get-end{background:var(--red);margin-top:-1px}
+.get-end svg{height:clamp(110px,12vw,170px);position:relative;z-index:1}
+
+/* the pencil */
+footer{position:relative;background:var(--ink);color:var(--paper);padding:0 max(8%,24px) 44px;text-align:center}
+footer>svg{width:100%;max-width:620px;margin:0 auto;overflow:visible}
+.end{margin:28px 0 24px;font-size:clamp(38px,5vw,68px);line-height:1.25;color:var(--yolk)}
+.rewind{font-weight:800;font-size:20px;background:var(--yolk);color:var(--ink);border:4px solid var(--paper);padding:13px 34px}
+.rewind:hover{background:var(--paper)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px;margin-top:52px;font-weight:600}
+.links a{padding:10px 0}
+
+@media (min-width:1000px) and (max-width:1330px){.poster>svg{flex-basis:40vw}.poster>div{flex-basis:210px}.lead{font-size:19px}.poster{gap:32px 36px}}
+@media (max-width:760px){
+.b1{stroke-width:20}.b2{stroke-width:14}.b3{stroke-width:1}
+.spine{display:none}
+.poster>svg{order:3}
+.dots{top:68%}
+.card{box-shadow:8px 8px 0 var(--ink)}
+.cover{border:0;border-bottom:3px dashed var(--ink)}
+.tapes{justify-content:flex-start;overflow-x:auto;gap:12px;padding-top:20px;margin-top:16px;scrollbar-width:none}
+.tapes::-webkit-scrollbar{display:none}
+.tapes svg{flex:0 0 132px}
+.box{padding:24px}
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.brand{font-family:"Bebas Neue",sans-serif;letter-spacing:.12em}
-.vcr{font-family:"VT323",monospace}
-[dir=rtl] .hand{font-family:"Aref Ruqaa",serif}
-[dir=ltr] .hand{font-family:"Permanent Marker",cursive}
-
-/* top bar */
-header{position:sticky;top:0;z-index:20;background:rgba(18,17,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px;height:58px}
-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-header .logo b{font-family:"Bebas Neue";font-size:24px;letter-spacing:.15em;color:var(--amber)}
-header nav{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
-header nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:8px}
-header nav a:hover{color:var(--ink);background:#26252c}
-.lang{border:1px solid var(--line);background:#26252c;color:var(--ink);border-radius:8px;padding:5px 10px;font:600 13px "Cairo";cursor:pointer}
-@media (max-width:640px){header nav a.hide-s{display:none}}
-
-/* hero */
-.hero{padding:42px 0 30px;position:relative}
-.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
-@media (max-width:860px){.hero .grid{grid-template-columns:1fr}}
-.hero .grid>*{min-width:0}
-body{overflow-x:hidden}
-.kicker{display:inline-flex;gap:8px;align-items:center;font-family:"VT323";font-size:20px;color:var(--green);background:#0c1a0c;border:1px solid #234a23;border-radius:6px;padding:0 10px}
-.hero h1{font-family:"Bebas Neue";font-size:clamp(64px,12vw,120px);line-height:.9;letter-spacing:.08em;margin:14px 0 4px}
-.hero h1 small{display:block;font-family:"Cairo";font-weight:800;letter-spacing:0;font-size:clamp(26px,5vw,40px);color:var(--amber);line-height:1.3}
-.hero p.lead{color:#d8d4e2;font-size:18px;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;border:0;cursor:pointer;transition:transform .15s, box-shadow .15s}
-.btn.primary{background:var(--amber);color:#1b1a1f;box-shadow:0 6px 0 #a86b12, 0 10px 24px rgba(242,169,59,.25)}
-.btn.primary:active{transform:translateY(5px);box-shadow:0 1px 0 #a86b12}
-.btn.ghost{background:#26252c;color:var(--ink);border:1px solid var(--line)}
-.meta{color:var(--muted);font-size:13px;margin-top:10px}
-.meta .vcr{color:var(--green);font-size:18px}
-
-/* mode switch */
-.switch{display:inline-flex;background:#26252c;border-radius:10px;padding:4px;margin-bottom:14px;border:1px solid var(--line)}
-.switch button{background:none;border:0;color:var(--muted);font:600 14px "Cairo";padding:6px 14px;border-radius:7px;cursor:pointer}
-.switch button.on{background:var(--amber);color:#1b1a1f}
-
-/* the deck */
-.stage{position:relative}
-.deck{width:100%;display:flex;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15);aspect-ratio:4/5;max-width:440px;margin:0 auto;background:linear-gradient(180deg,var(--red),var(--red2))}
-.deck .body{flex:1;padding:18px 16px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.deck .model{white-space:nowrap;overflow:hidden;font-family:"Bebas Neue";color:#f7e9e1;font-size:clamp(24px,7vw,34px);letter-spacing:.2em;line-height:1}
-.deck .model small{display:block;font-size:11px;letter-spacing:.2em;opacity:.75}
-.bay{flex:1;border-radius:14px;background:#0e0e11;border:2px solid rgba(0,0,0,.35);display:grid;place-items:center;padding:10px;position:relative;overflow:hidden}
-.bay svg.tape{width:100%;max-height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:insert 1.1s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes insert{from{transform:translateY(-120%) rotate(-4deg)}to{transform:none}}
-.reel{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}
-.reel.fast{animation-duration:1.6s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.paused .reel{animation-play-state:paused}
-.lcd{min-width:0;max-width:100%;background:#0b0f0a;border:1px solid #2e3a2b;border-radius:5px;color:#9fe870;font-family:"VT323";font-size:19px;padding:0 8px;white-space:nowrap;overflow:hidden}
-.lcd span{display:inline-block;padding-inline-start:100%;animation:marq 12s linear infinite}
-@keyframes marq{to{transform:translateX(-100%)}}
-[dir=rtl] .lcd span{animation-name:marqr}
-@keyframes marqr{to{transform:translateX(100%)}}
-.vu{display:flex;gap:8px;height:48px}
-.vu div{flex:1;border-radius:6px;background:linear-gradient(#f3e3b5,#e2cf98);position:relative;overflow:hidden;border:2px solid #16161a}
-.vu i{position:absolute;bottom:-6px;left:50%;width:2px;height:48px;background:#151515;transform-origin:bottom center;animation:needle 0.9s ease-in-out infinite alternate}
-.vu div:nth-child(2) i{animation-duration:.7s;animation-delay:-.3s}
-@keyframes needle{0%{transform:rotate(-38deg)}40%{transform:rotate(8deg)}70%{transform:rotate(-12deg)}100%{transform:rotate(22deg)}}
-.paused .vu i{animation-play-state:paused;transform:rotate(-45deg)}
-.row{display:flex;align-items:center;gap:10px;color:#f7e9e1;font:11px "Bebas Neue";letter-spacing:.15em}
-.led{width:12px;height:12px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 10px #ff8a3d}
-.paused .led{background:#5a2c12;box-shadow:none}
-.counter{background:#111114;border:2px solid #3a3a40;border-radius:6px;padding:0 6px;color:#fff;font:22px "VT323";letter-spacing:.15em}
-.panel{width:86px;background:linear-gradient(90deg,var(--panel2),var(--panel) 30%);padding:14px 10px;display:flex;flex-direction:column;gap:10px;align-items:center}
-.key{width:100%;text-align:center}
-.key small{display:block;font:10px "Bebas Neue";letter-spacing:.12em;color:#2a2a35;opacity:.7}
-.key button{width:100%;height:38px;border-radius:7px;border:1px solid rgba(0,0,0,.25);background:linear-gradient(#f1f0f8,#cfcde0);box-shadow:0 5px 0 rgba(0,0,0,.4);cursor:pointer;font-size:16px;color:#2a2a35;transition:transform .08s, box-shadow .08s}
-.key button:active,.key button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
-.key button.on{background:linear-gradient(var(--amber),#d98e22)}
-.fader{flex:1;width:34px;border-radius:10px;background:#26262b;position:relative;min-height:60px}
-.fader:before{content:"";position:absolute;inset:10px 15px;background:#000;border-radius:3px}
-.fader b{position:absolute;left:5px;right:5px;top:35%;height:26px;border-radius:5px;background:repeating-linear-gradient(#0e0e10 0 4px,#5a5a62 4px 6px);border-top:3px solid var(--amber)}
-.round{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--amber) 45%,#a96a12);box-shadow:0 3px 0 rgba(0,0,0,.4)}
-
-/* TV mode */
-.tv{display:none;max-width:520px;margin:0 auto}
-.tv .set{background:linear-gradient(#3b2a1e,#24170f);border-radius:26px;padding:18px 18px 46px;box-shadow:0 30px 60px rgba(0,0,0,.55);position:relative}
-.tv .screen{aspect-ratio:4/3;border-radius:28px/22px;background:#0a0f12;position:relative;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
-.tv .screen .pic{position:absolute;inset:0;background:
-  radial-gradient(ellipse at 30% 70%,#2f6f8f55,transparent 60%),
-  radial-gradient(ellipse at 70% 40%,#e5482f44,transparent 55%),
-  linear-gradient(160deg,#1c2a3c,#0c1118);animation:drift 8s ease-in-out infinite alternate}
-@keyframes drift{to{filter:hue-rotate(40deg) brightness(1.15)}}
-.tv .screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(0,0,0,.25) 0 2px,transparent 2px 4px),radial-gradient(ellipse,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
-.tv .osd{position:absolute;font-family:"VT323";color:var(--green);text-shadow:2px 2px 0 #000;font-size:clamp(22px,4vw,34px);z-index:2}
-.tv .osd.tl{top:12px;inset-inline-start:18px}
-.tv .osd.br{bottom:10px;inset-inline-end:18px;color:#fff}
-.tv .osd.sub{bottom:46px;left:0;right:0;text-align:center;color:#fff;font-family:"Cairo";font-weight:800;font-size:clamp(14px,2.6vw,20px);text-shadow:0 0 4px #000,0 0 4px #000}
-.tv .knobs{position:absolute;bottom:12px;inset-inline-end:26px;display:flex;gap:10px}
-.tv .knobs i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9c3a5,#6b4f3a)}
-.tv .vhs{margin:14px auto 0;width:78%;background:#141416;border-radius:6px;padding:10px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 24px rgba(0,0,0,.5)}
-.tv .vhs .lbl{flex:1;background:#f4efe6;color:#1f1d22;border-radius:3px;padding:2px 10px;font-size:18px;border-inline-start:8px solid #e5482f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mode-video .deck{display:none}.mode-video .tv{display:block}
-
-/* sections */
-section{padding:56px 0}
-h2{font-family:"Bebas Neue";font-size:44px;letter-spacing:.1em;line-height:1}
-h2 + .sub{color:var(--muted);margin:6px 0 26px}
-[dir=rtl] h2{font-family:"Cairo";font-weight:800;letter-spacing:0;font-size:34px}
-.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
-.f .spine{height:30px;margin:-18px -18px 14px;display:flex;align-items:center;padding:0 14px;font-size:17px;color:#23202a}
-.f h3{font-size:18px;font-weight:800;margin-bottom:4px}
-.f p{color:#cbc6d6;font-size:14.5px}
-.f ul{list-style:none;margin-top:8px;display:grid;gap:4px}
-.f li{font-size:14px;color:#d8d4e2;padding-inline-start:18px;position:relative}
-.f li:before{content:"▸";position:absolute;inset-inline-start:0;color:var(--amber)}
-.engines{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;background:linear-gradient(135deg,#1f1e25,#17161c);border:1px solid var(--line);border-radius:18px;padding:24px}
-@media (max-width:720px){.engines{grid-template-columns:1fr}.engines .plus{display:none}}
-.engines h3{font-family:"Bebas Neue";font-size:30px;letter-spacing:.1em;color:var(--amber)}
-.engines p{color:#cbc6d6;font-size:14.5px}
-.engines .plus{font:60px "VT323";color:var(--green)}
-.skins{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
-.skin{flex:0 0 150px;text-align:center}
-.skin .mini{height:170px;border-radius:12px;display:flex;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.skin .mini .b{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px}
-.skin .mini .w{flex:1;border-radius:6px;background:rgba(0,0,0,.45);display:grid;place-items:center}
-.skin .mini .w span{width:70%;height:40%;border-radius:4px}
-.skin .mini .p{width:36px;padding:10px 6px;display:flex;flex-direction:column;gap:6px}
-.skin .mini .p i{height:14px;border-radius:3px}
-.skin b{display:block;margin-top:8px;font:16px "Bebas Neue";letter-spacing:.12em}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s}
-.step:before{content:counter(s);font:44px "VT323";color:var(--green);line-height:1;display:block}
-.step p{color:#cbc6d6;font-size:14.5px}
-.files{margin-top:18px;display:grid;gap:8px}
-.files a{display:flex;justify-content:space-between;gap:10px;background:#1a1920;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;font-size:14px}
-.files a span:last-child{color:var(--muted);font-family:"VT323";font-size:18px}
-footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-footer .mo{width:84px;height:84px}
-footer .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-footer .links a{text-decoration:none;background:#1f1e25;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s, transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tapes svg{transition:none}.screen.zap svg{animation:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#install" data-ar="على التحميل على طول" data-en="Skip to download">على التحميل على طول</a>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">
-      <svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><use href="#mohead"/></svg>
-      <b>CASSETTE</b>
-    </a>
-    <nav>
-      <a href="#features" class="hide-s" data-ar="المميزات" data-en="Features">المميزات</a>
-      <a href="#install" class="hide-s" data-ar="التثبيت" data-en="Install">التثبيت</a>
-      <a href="#download" data-ar="تحميل" data-en="Download">تحميل</a>
-      <button class="lang" id="lang">English</button>
-    </nav>
-  </div>
-</header>
-
-<!-- shared SVG symbols -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="mohead" viewBox="0 0 108 108">
-      <circle cx="54" cy="54" r="54" fill="#b8262f"/>
-      <path d="M54 35V26" stroke="#2e2e33" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="54" cy="24" r="4" fill="#f08a24"/>
-      <rect x="19" y="37" width="70" height="46" rx="8" fill="#55611f"/>
-      <rect x="19" y="35" width="70" height="46" rx="8" fill="#7c8a3e"/>
-      <rect x="26" y="40" width="56" height="36" rx="4" fill="#15201a"/>
-      <rect x="34.5" y="46" width="39" height="23" rx="2.5" fill="#f1eee8"/>
-      <rect x="37.5" y="48" width="33" height="9" fill="#c8323b"/>
-      <rect x="41.4" y="56.5" width="25.2" height="5.2" rx="2.6" fill="#2a2420"/>
-      <circle cx="47.7" cy="59.1" r="2.3" fill="#fff"/><circle cx="60.3" cy="59.1" r="2.3" fill="#fff"/>
-    </symbol>
-  </defs>
+<header id="top">
+<div class="dots"></div>
+<nav>
+<a class="logo" href="#top" aria-label="Cassette"><svg width="52" height="52" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="54" fill="#C9252D"/><path d="M54 35V26" stroke="#2A1233" stroke-width="3"/><circle cx="54" cy="24" r="5" fill="#F2B71F"/><rect x="19" y="35" width="70" height="48" rx="8" fill="#7C8A3E"/><rect x="26" y="40" width="56" height="36" rx="4" fill="#15201A"/><rect x="34.5" y="46" width="39" height="23" rx="2.5" fill="#FFF3D6"/><rect x="37.5" y="48" width="33" height="8" fill="#C9252D"/><rect x="41" y="57" width="26" height="6" rx="3" fill="#2A1233"/></svg></a>
+<a href="#side-a" data-ar="الصوت" data-en="Audio">الصوت</a>
+<a href="#side-b" data-ar="الفيديو" data-en="Video">الفيديو</a>
+<a href="#install" data-ar="التحميل" data-en="Download">التحميل</a>
+<button type="button" id="lang">English</button>
+</nav>
+<h1 data-ar="كاسيت" data-en="Cassette">كاسيت</h1>
+<div class="poster">
+<div>
+<p class="lead" data-ar="مشغّل صوت وفيديو بشكل زمان. الأغاني شرايط بتدخّلها المشغّل بإيدك، والأفلام شرايط فيديو على تلفزيون قديم." data-en="An audio and video player from the old days. Songs are tapes you push into the deck yourself, and films are VHS tapes on an old TV.">مشغّل صوت وفيديو بشكل زمان. الأغاني شرايط بتدخّلها المشغّل بإيدك، والأفلام شرايط فيديو على تلفزيون قديم.</p>
+<p data-ar="وبيشغّل تقريبًا كل الصيغ الموجودة." data-en="And it plays almost every format there is.">وبيشغّل تقريبًا كل الصيغ الموجودة.</p>
+</div>
+<svg viewBox="-20 -20 800 520" role="img" aria-label="Cassette">
+<rect x="12" y="14" width="760" height="474" rx="28" fill="#2A1233"/>
+<rect x="0" y="0" width="760" height="474" rx="28" fill="#C9252D" stroke="#2A1233" stroke-width="7"/>
+<path d="M142 471 L172 374 H588 L618 471 Z" fill="#A5171F" stroke="#2A1233" stroke-width="6"/>
+<g fill="#2A1233"><circle cx="232" cy="432" r="13"/><circle cx="528" cy="432" r="13"/><rect x="296" y="420" width="22" height="22" rx="4"/><rect x="442" y="420" width="22" height="22" rx="4"/><circle cx="26" cy="26" r="8"/><circle cx="734" cy="26" r="8"/><circle cx="26" cy="448" r="8"/><circle cx="734" cy="448" r="8"/></g>
+<rect x="48" y="42" width="664" height="312" rx="16" fill="#FFF3D6" stroke="#2A1233" stroke-width="5"/>
+<path d="M50 262 H710 V338 a14 14 0 0 1 -14 14 H64 a14 14 0 0 1 -14 -14 Z" fill="#0E6466"/>
+<rect x="50" y="244" width="660" height="20" fill="#F2B71F"/><rect x="50" y="226" width="660" height="20" fill="#C9252D"/>
+<circle cx="664" cy="92" r="30" fill="#2A1233"/><text x="664" y="106" text-anchor="middle" font-family="Rakkas" font-size="42" fill="#FFF3D6" data-ar="أ" data-en="A">أ</text>
+<path d="M84 122 H612" stroke="#2A1233" stroke-width="2"/>
+<text x="606" y="110" text-anchor="end" direction="ltr" class="hand" font-family="Aref Ruqaa" font-weight="700" font-size="50" fill="#243A9C" data-ar="أغاني طريق إسكندرية" data-en="Road trip songs">أغاني طريق إسكندرية</text>
+<rect x="150" y="160" width="460" height="142" rx="71" fill="#2A1233"/>
+<rect x="296" y="182" width="168" height="98" rx="8" fill="#FFE9B0"/>
+<path d="M296 182 H372 A86 86 0 0 1 372 280 H296 Z" fill="#7A3B1F"/><path d="M464 182 H432 A60 60 0 0 0 432 280 H464 Z" fill="#7A3B1F"/>
+<g id="reelA"><circle cx="228" cy="231" r="50" fill="#FFF3D6"/><circle cx="228" cy="231" r="30" fill="#2A1233"/><g stroke="#FFF3D6" stroke-width="10" stroke-linecap="round"><path d="M228 198V212"/><path d="M228 250V264"/><path d="M199.400 214.500L211.500 221.500"/><path d="M244.500 240.500L256.600 247.500"/><path d="M199.400 247.500L211.500 240.500"/><path d="M244.500 221.500L256.600 214.500"/></g></g>
+<g id="reelB"><circle cx="532" cy="231" r="50" fill="#FFF3D6"/><circle cx="532" cy="231" r="30" fill="#2A1233"/><g stroke="#FFF3D6" stroke-width="10" stroke-linecap="round"><path d="M532 198V212"/><path d="M532 250V264"/><path d="M503.400 214.500L515.500 221.500"/><path d="M548.500 240.500L560.600 247.500"/><path d="M503.400 247.500L515.500 240.500"/><path d="M548.500 221.500L560.600 214.500"/></g></g>
+<text x="380" y="336" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="22" fill="#FFF3D6" data-ar="الشريط ده بيكمّل تحت" data-en="This tape keeps going">الشريط ده بيكمّل تحت</text>
 </svg>
+<div class="cta" id="download">
+<a class="btn red" id="dl" href="https://github.com/iegy/mp/releases/latest/download/Cassette.apk" data-ar="نزّله على الأندرويد" data-en="Download for Android">نزّله على الأندرويد</a>
+<a class="btn" id="dlstore" href="https://apps.microsoft.com/detail/9pb2kkqs6ql5" target="_blank" rel="noopener" data-ar="للويندوز من Microsoft Store" data-en="Windows, from Microsoft Store">للويندوز من Microsoft Store</a>
+<p class="meta"><span data-ar="مجاني ومن غير إعلانات. لأندرويد 7 وأحدث، وويندوز 10 و11." data-en="Free, no ads. For Android 7 and later, Windows 10 and 11.">مجاني ومن غير إعلانات. لأندرويد 7 وأحدث، وويندوز 10 و11.</span> <span id="ver"></span></p>
+</div>
+</div>
+</header>
+<svg class="rb first" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M50 -10 C50 70 18 10 14 50 C11 92 38 96 47 62 C57 22 97 26 97 101"/><path class="b2" d="M50 -10 C50 70 18 10 14 50 C11 92 38 96 47 62 C57 22 97 26 97 101"/><path class="b3" d="M50 -10 C50 70 18 10 14 50 C11 92 38 96 47 62 C57 22 97 26 97 101"/></svg>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap grid">
-      <div>
-        <span class="kicker">● REC &nbsp;ANDROID · WINDOWS · PHONE · TABLET · PC</span>
-        <h1>CASSETTE<small data-ar="كاسيت — مشغّل بروح الثمانينات" data-en="The retro media player">كاسيت — مشغّل بروح الثمانينات</small></h1>
-        <p class="lead" data-ar="مشغل صوتيات وفيديو احترافي بشكل كلاسيكي: الأغاني شرائط كاسيت بتدخلها في المشغل بإيدك، والأفلام شرائط VHS على تلفزيون قديم. ومن جوّه محركين أقوياء بيشغّلوا تقريبًا كل الصيغ الموجودة." data-en="A professional audio & video player with a classic soul: songs are cassette tapes you drop into a real-looking deck, films are VHS tapes on an old TV. Under the hood, two powerful engines play almost every format that exists.">مشغل صوتيات وفيديو احترافي بشكل كلاسيكي: الأغاني شرائط كاسيت بتدخلها في المشغل بإيدك، والأفلام شرائط VHS على تلفزيون قديم. ومن جوّه محركين أقوياء بيشغّلوا تقريبًا كل الصيغ الموجودة.</p>
-        <div class="cta" id="download">
-          <a class="btn primary" id="dl" href="https://github.com/iegy/mp/releases/latest">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v11.6l4.3-4.3 1.4 1.4L12 18.4l-5.7-5.7 1.4-1.4 4.3 4.3V3h2zM5 19h14v2H5z"/></svg>
-            <span data-ar="تحميل لأندرويد" data-en="Download for Android">تحميل لأندرويد</span>
-          </a>
-          <a class="btn ghost" id="dlstore" href="https://apps.microsoft.com/detail/9pb2kkqs6ql5" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.2L21 21v-8.5h-9.5v7.2zm0-15.4v7.2H21V3l-9.5 1.3z"/></svg>
-            <span data-ar="من Microsoft Store" data-en="Get it from Microsoft Store">من Microsoft Store</span>
-          </a>
-          <a class="btn ghost" id="dlwin" href="https://github.com/iegy/mp/releases/latest">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.2L21 21v-8.5h-9.5v7.2zm0-15.4v7.2H21V3l-9.5 1.3z"/></svg>
-            <span data-ar="مثبّت ويندوز مباشر" data-en="Windows installer (direct)">مثبّت ويندوز مباشر</span>
-          </a>
-          <a class="btn ghost" href="#install" data-ar="كل النسخ" data-en="All builds">كل النسخ</a>
-        </div>
-        <div class="meta" id="meta"><span class="vcr">v—</span> · <span data-ar="مجاني · بدون إعلانات · أندرويد 7 فأحدث · ويندوز 10 و11" data-en="Free · No ads · Android 7+ · Windows 10 & 11">مجاني · بدون إعلانات · أندرويد 7 فأحدث · ويندوز 10 و11</span></div>
-      </div>
+<main>
+<span id="features"></span>
+<section class="a" id="side-a">
+<svg class="rb run" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M97 0V100"/><path class="b2" d="M97 0V100"/><path class="b3" d="M97 0V100"/></svg>
+<div class="card">
+<div class="cover dark">
+<h2 data-ar="الوش الأول" data-en="Side A">الوش الأول</h2>
+<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="148" fill="#2A1233"/><circle cx="150" cy="150" r="126" fill="#F2B71F"/><circle cx="150" cy="150" r="104" fill="#0E6466"/><circle cx="150" cy="150" r="82" fill="#FFF3D6"/><circle cx="150" cy="150" r="58" fill="#2A1233"/><g stroke="#FFF3D6" stroke-width="18" stroke-linecap="round"><path d="M150 96V118"/><path d="M150 182V204"/><path d="M103.200 123L122.300 134"/><path d="M177.700 166L196.800 177"/><path d="M103.200 177L122.300 166"/><path d="M177.700 134L196.800 123"/></g></svg>
+<p data-ar="كل اللي يخص الأغاني والقرآن والكتب المسموعة." data-en="Everything for songs, Quran and audiobooks.">كل اللي يخص الأغاني والقرآن والكتب المسموعة.</p>
+</div>
+<div class="spine" aria-hidden="true"><span data-ar="كاسيت، الصوت" data-en="Cassette, audio">كاسيت، الصوت</span></div>
+<div class="tracks">
+<div><h3 data-ar="مشغّل بجد" data-en="A real deck">مشغّل بجد</h3><ul>
+<li data-ar="رف شرايط: شرايطي وألبومات وفنانين ومجلدات" data-en="A tape shelf: my tapes, albums, artists, folders">رف شرايط: شرايطي وألبومات وفنانين ومجلدات</li>
+<li data-ar="اسحب الشريط ودخّله المشغّل، أو دوس عليه" data-en="Drag a tape into the deck, or just tap it">اسحب الشريط ودخّله المشغّل، أو دوس عليه</li>
+<li data-ar="أزرار بتنزل وتثبت، وبكرات بتلف بسرعة واقعية" data-en="Keys that sink and latch, reels that turn at real speed">أزرار بتنزل وتثبت، وبكرات بتلف بسرعة واقعية</li>
+<li data-ar="مؤشرات صوت وعدّاد شريط" data-en="VU meters and a tape counter">مؤشرات صوت وعدّاد شريط</li></ul></div>
+<div><h3 data-ar="صوت مظبوط" data-en="Sound done right">صوت مظبوط</h3><ul>
+<li data-ar="معادل ١٠ نطاقات، و١٢ إعداد جاهز" data-en="10-band equalizer with 12 presets">معادل ١٠ نطاقات، و١٢ إعداد جاهز</li>
+<li data-ar="تعزيز الباص وتوحيد مستوى الصوت" data-en="Bass boost and loudness levelling">تعزيز الباص وتوحيد مستوى الصوت</li>
+<li data-ar="انتقال ناعم بين الأغاني" data-en="Smooth fades between songs">انتقال ناعم بين الأغاني</li>
+<li data-ar="مؤقت نوم بيوطّي الصوت بالراحة" data-en="A sleep timer that fades out gently">مؤقت نوم بيوطّي الصوت بالراحة</li></ul></div>
+<div><h3 data-ar="شرايطي والكلمات" data-en="Mixtapes and lyrics">شرايطي والكلمات</h3><ul>
+<li data-ar="اعمل شرايطك، وعلّم اللي بتحبه بقلب" data-en="Make your own tapes and heart your favourites">اعمل شرايطك، وعلّم اللي بتحبه بقلب</li>
+<li data-ar="شرايط لوحدها: آخر ما اتشغل والأكثر سماعًا" data-en="Automatic tapes: recently played, most played">شرايط لوحدها: آخر ما اتشغل والأكثر سماعًا</li>
+<li data-ar="كلمات الأغنية ماشية معاها على الشاشة" data-en="Lyrics that follow the song on the display">كلمات الأغنية ماشية معاها على الشاشة</li></ul></div>
+<div><h3 data-ar="القرآن والكتب" data-en="Quran and books">القرآن والكتب</h3><ul>
+<li data-ar="للتحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات" data-en="For memorising: repeat a passage 3, 5 or 10 times">للتحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات</li>
+<li data-ar="سكتة بعد القارئ علشان تردّد وراه" data-en="A pause after the reciter so you can repeat">سكتة بعد القارئ علشان تردّد وراه</li>
+<li data-ar="بيفتكر وقفت فين في كل كتاب" data-en="Remembers where you stopped in every book">بيفتكر وقفت فين في كل كتاب</li></ul></div>
+</div>
+</div>
+</section>
+<svg class="rb bridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M97 -1 C97 74 66 38 57 58 C50 88 70 98 68 58 C66 14 3 22 3 101"/><path class="b2" d="M97 -1 C97 74 66 38 57 58 C50 88 70 98 68 58 C66 14 3 22 3 101"/><path class="b3" d="M97 -1 C97 74 66 38 57 58 C50 88 70 98 68 58 C66 14 3 22 3 101"/></svg>
 
-      <div class="stage" id="stage">
-        <div style="text-align:center">
-          <div class="switch" role="tablist">
-            <button class="on" data-mode="audio" data-ar="♫ وضع الصوت" data-en="♫ Audio mode">♫ وضع الصوت</button>
-            <button data-mode="video" data-ar="▶ وضع الفيديو" data-en="▶ Video mode">▶ وضع الفيديو</button>
-          </div>
-        </div>
+<section class="b dark" id="side-b">
+<svg class="rb run" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M3 0V100"/><path class="b2" d="M3 0V100"/><path class="b3" d="M3 0V100"/></svg>
+<h2 data-ar="الوش التاني" data-en="Side B">الوش التاني</h2>
+<div class="row">
+<div class="set">
+<div class="screen" id="screen">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Felucca on the Nile"><rect width="400" height="300" data-tv="0" fill="#F08A3C"/><circle id="sun" cx="110" cy="120" r="52" data-tv="1" fill="#FFE36B"/><path d="M0 188 L70 150 L118 186 L176 132 L246 188 Z" data-tv="4" fill="#A5402B"/><rect y="186" width="400" height="114" data-tv="5" fill="#1C7F86"/><g data-tv="1" data-at="stroke" stroke="#FFE36B" stroke-width="4" stroke-linecap="round"><path d="M30 214H92"/><path d="M126 232H176"/><path d="M300 210H372"/><path d="M214 262H262"/></g><path d="M238 58 C300 96 322 146 326 198 L244 198 Z" fill="#FFF3D6" stroke="#2A1233" stroke-width="4"/><path d="M240 54V208" stroke="#2A1233" stroke-width="6"/><path d="M186 206 H346 C336 232 316 238 296 238 H222 C204 238 192 226 186 206 Z" fill="#C9252D" stroke="#2A1233" stroke-width="4"/></svg>
+<p id="tv-sub">«الشريط ده فيه أجمل ذكرياتنا»</p>
+</div>
+<div class="knobs" id="knobs" role="group" aria-label="قنوات التلفزيون"></div>
+</div>
+<div class="tv-text" aria-live="polite">
+<h3 id="tv-title">أفلام بروح الفيديو</h3>
+<ul id="tv-items"><li>مكتبة شرايط فيديو، وكمّل من مكان ما وقفت</li><li>اسحب لفوق للفيديو اللي بعده</li><li>معاينة بالصورة وإنت بتقدّم</li><li>الحلقة الجاية وتخطي المقدمة</li><li>صورة داخل صورة ولقطة شاشة</li></ul>
+</div>
+</div>
+</section>
+<div class="b-end"><svg class="rb bridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M3 -1 C3 80 40 40 48 56 C54 84 34 96 36 58 C38 14 97 26 97 101"/><path class="b2" d="M3 -1 C3 80 40 40 48 56 C54 84 34 96 36 58 C38 14 97 26 97 101"/><path class="b3" d="M3 -1 C3 80 40 40 48 56 C54 84 34 96 36 58 C38 14 97 26 97 101"/></svg></div>
 
-        <div class="deck" id="deck">
-          <div class="body">
-            <div class="model">CASSETTE<small>STEREO CASSETTE PLAYER · CS-1</small></div>
-            <div class="bay">
-              <svg class="tape" viewBox="0 0 320 200" role="img" aria-label="cassette">
-                <rect x="0" y="4" width="320" height="196" rx="11" fill="#000" opacity=".35"/>
-                <rect width="320" height="196" rx="11" fill="#f1eee8"/>
-                <rect id="label" x="19" y="14" width="282" height="118" rx="5" fill="#c8323b"/>
-                <rect x="19" y="88" width="282" height="7" fill="#000" opacity=".12"/>
-                <text x="160" y="40" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="19" fill="#f6f2ea" id="tapeTitle">Queen — Bohemian Rhapsody</text>
-                <text x="30" y="118" font-family="Bebas Neue" font-size="22" fill="#f6f2ea">A</text>
-                <rect x="64" y="66" width="192" height="42" rx="21" fill="#2a2420"/>
-                <clipPath id="win"><rect x="64" y="66" width="192" height="42" rx="21"/></clipPath>
-                <g clip-path="url(#win)">
-                  <circle cx="101" cy="87" r="44" fill="#4a3020" id="packL"/>
-                  <circle cx="219" cy="87" r="26" fill="#4a3020" id="packR"/>
-                  <rect x="64" y="66" width="192" height="14" fill="#fff" opacity=".07"/>
-                </g>
-                <g class="reel">
-                  <circle cx="101" cy="87" r="21" fill="#f7f5f0"/><circle cx="101" cy="87" r="10" fill="#2c2c30"/>
-                  <g stroke="#f7f5f0" stroke-width="3.5"><path d="M101 83v-6M101 91v6M97.5 85l-5.2-3M104.5 89l5.2 3M97.5 89l-5.2 3M104.5 85l5.2-3"/></g>
-                </g>
-                <g class="reel fast">
-                  <circle cx="219" cy="87" r="21" fill="#f7f5f0"/><circle cx="219" cy="87" r="10" fill="#2c2c30"/>
-                  <g stroke="#f7f5f0" stroke-width="3.5"><path d="M219 83v-6M219 91v6M215.5 85l-5.2-3M222.5 89l5.2 3M215.5 89l-5.2 3M222.5 85l5.2-3"/></g>
-                </g>
-                <path d="M58 194l18-44h168l18 44z" fill="#d9d5cd"/>
-                <circle cx="100" cy="172" r="6" fill="#26262a"/><circle cx="140" cy="172" r="4.5" fill="#26262a"/><circle cx="180" cy="172" r="4.5" fill="#26262a"/><circle cx="220" cy="172" r="6" fill="#26262a"/>
-                <g fill="#b5b5bc"><circle cx="11" cy="10" r="4"/><circle cx="309" cy="10" r="4"/><circle cx="11" cy="186" r="4"/><circle cx="309" cy="186" r="4"/><circle cx="160" cy="140" r="4"/></g>
-              </svg>
-            </div>
-            <div class="lcd"><span id="lcd">04/12 · Queen — Bohemian Rhapsody · A Night at the Opera</span></div>
-            <div class="vu"><div><i></i></div><div><i></i></div></div>
-            <div class="row"><span class="led"></span><span>OPERATION</span><span class="counter" id="counter">02:12</span></div>
-          </div>
-          <div class="panel">
-            <div class="key"><small>PLAY</small><button class="on" id="play" aria-label="play">▶</button></div>
-            <div class="key"><small>FF</small><button aria-label="ff">⏩</button></div>
-            <div class="key"><small>REW</small><button aria-label="rew">⏪</button></div>
-            <div class="key"><small>STOP/EJECT</small><button id="stop" aria-label="stop">⏏</button></div>
-            <div class="fader"><b></b></div>
-            <div class="round"></div>
-          </div>
-        </div>
+<section class="shelf">
+<svg class="rb run" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M97 0V100"/><path class="b2" d="M97 0V100"/><path class="b3" d="M97 0V100"/></svg>
+<div class="in">
+<div class="head">
+<h2 data-ar="اختار شكلك" data-en="Pick your look">اختار شكلك</h2>
+<p data-ar="٧ أشكال للشريط، و٨ أشكال للمشغّل، و١١ ثيم للتطبيق كله: من الورق القديم لحد ليل الـ VHS." data-en="7 tape designs, 8 decks and 11 themes for the whole app, from old paper to VHS night.">٧ أشكال للشريط، و٨ أشكال للمشغّل، و١١ ثيم للتطبيق كله: من الورق القديم لحد ليل الـ VHS.</p>
+</div>
+<div class="tapes" tabindex="0" role="group" aria-label="أشكال الشريط السبعة"><svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#C9252D" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="#FFF3D6" stroke="#2A1233" stroke-width="3"/><rect x="16.500" y="60" width="137" height="8" fill="#F2B71F"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#2A1233" stroke="#2A1233" stroke-width="2"/><g fill="#FFF3D6" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#2A1233" data-ar="كلاسيك" data-en="Classic">كلاسيك</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#CFE3EA" stroke="#2A1233" stroke-width="5"/><g fill="#7A3B1F" stroke="#2A1233" stroke-width="2"><circle cx="54" cy="56" r="27"/><circle cx="116" cy="56" r="19"/></g><rect x="15" y="13" width="140" height="20" rx="5" fill="#FFF3D6" stroke="#2A1233" stroke-width="3"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><g fill="#FFF3D6" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#2A1233" data-ar="كريستال" data-en="Crystal">كريستال</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#1A1A1E" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="#2A2A30" stroke="#2A1233" stroke-width="3"/><rect x="16.500" y="60" width="137" height="4" fill="#E8C46A"/><rect x="16.500" y="66" width="137" height="4" fill="#C8323B"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#0E0E10" stroke="#2A1233" stroke-width="2"/><g fill="#E8C46A" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#F2CF73" data-ar="كروم" data-en="Chrome">كروم</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#B9BEC6" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="#1B1B20" stroke="#2A1233" stroke-width="3"/><rect x="112" y="14.500" width="9" height="60" fill="#D7262E"/><rect x="125" y="14.500" width="9" height="60" fill="#F2A93B"/><rect x="138" y="14.500" width="9" height="60" fill="#2EA3F2"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#050506" stroke="#2A1233" stroke-width="2"/><g fill="#D9DCE2" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#FFFFFF" data-ar="ميتال" data-en="Metal">ميتال</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#EADBBB" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="#F6EBD3" stroke="#2A1233" stroke-width="3"/><rect x="16.500" y="48" width="137" height="9" fill="#E76F1E"/><rect x="16.500" y="57" width="137" height="9" fill="#F2B630"/><rect x="16.500" y="66" width="137" height="8.5" fill="#8C3B1E"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#2A1233" stroke="#2A1233" stroke-width="2"/><g fill="#FFF3D6" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#4A2A14" data-ar="السبعينات" data-en="70s Stripes">السبعينات</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#26203A" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="url(#neon)" stroke="#2A1233" stroke-width="3"/><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#0B0716" stroke="#2A1233" stroke-width="2"/><g fill="#22D3EE" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#FFFFFF" data-ar="نيون" data-en="Neon 80s">نيون</text></svg>
+<svg viewBox="0 0 170 108"><rect x="3" y="3" width="164" height="102" rx="8" fill="#F6F2EA" stroke="#2A1233" stroke-width="5"/><rect x="15" y="13" width="140" height="63" rx="5" fill="#D9BE8E" stroke="#2A1233" stroke-width="3"/><g stroke="#8C6D45" stroke-width="1.500"><path d="M22 34H148"/><path d="M22 70H148"/></g><path d="M34 104L42 84H128L136 104" fill="none" stroke="#2A1233" stroke-width="4"/><rect x="36" y="37" width="98" height="28" rx="14" fill="#2A1233" stroke="#2A1233" stroke-width="2"/><g fill="#FFF3D6" stroke="#2A1233" stroke-width="1.500"><circle cx="54" cy="51" r="10"/><circle cx="116" cy="51" r="10"/></g><g fill="#2A1233"><circle cx="54" cy="51" r="4.500"/><circle cx="116" cy="51" r="4.500"/></g><text x="85" y="29" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="15" fill="#2B2118" data-ar="ميكس تيب" data-en="Mixtape">ميكس تيب</text></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="neon"><stop stop-color="#FF4FA3"/><stop offset=".5" stop-color="#8C52FF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></svg></div>
+<div class="plank"></div>
+<div class="engines">
+<div><b lang="en">Mo1</b><p data-ar="محرك سريع وموفّر للبطارية، ممتاز للـ MP4 والبث والأغاني." data-en="Fast and easy on the battery. Great for MP4, streaming and music.">محرك سريع وموفّر للبطارية، ممتاز للـ MP4 والبث والأغاني.</p></div>
+<div><b lang="en">Mo2</b><p data-ar="للصيغ الصعبة والنادرة. لو محرك فشل في ملف، التاني بيكمّل لوحده." data-en="For the hard and rare formats. If one engine fails on a file, the other takes over.">للصيغ الصعبة والنادرة. لو محرك فشل في ملف، التاني بيكمّل لوحده.</p></div>
+</div>
+<details class="all">
+<summary data-ar="كل المميزات بالتفصيل" data-en="The full feature list">كل المميزات بالتفصيل</summary>
+<div class="list"><div><h3 data-ar="كاسيت للويندوز" data-en="Cassette for Windows">كاسيت للويندوز</h3><ul><li data-ar="نفس كل مزايا الموبايل وبنفس الشكل على الكمبيوتر" data-en="Every phone feature, same look, on your PC">نفس كل مزايا الموبايل وبنفس الشكل على الكمبيوتر</li><li data-ar="المحركين Mo1 وMo2 جوّه البرنامج، من غير أي حاجة تتنزل" data-en="Both engines Mo1 and Mo2 built in, nothing extra to install">المحركين Mo1 وMo2 جوّه البرنامج، من غير أي حاجة تتنزل</li><li data-ar="اختصارات كيبورد زي VLC وMPC، وأزرار الميديا حتى والبرنامج في الخلفية" data-en="VLC/MPC-style shortcuts, media keys even in the background">اختصارات كيبورد زي VLC وMPC، وأزرار الميديا حتى والبرنامج في الخلفية</li><li data-ar="ميني بلاير فوق الشاشات، وأيقونة جنب الساعة والموسيقى شغالة" data-en="Always-on-top mini player, keeps playing from the tray">ميني بلاير فوق الشاشات، وأيقونة جنب الساعة والموسيقى شغالة</li><li data-ar="«فتح باستخدام كاسيت» من الملفات، ومجلدات الشبكة \\السيرفر" data-en="“Open with Cassette” from Explorer, network folders \\server">«فتح باستخدام كاسيت» من الملفات، ومجلدات الشبكة \\السيرفر</li><li data-ar="شارك بجسر للويندوز، وملف تثبيت أو نسخة محمولة" data-en="Share with Jisr for Windows; installer or portable build">شارك بجسر للويندوز، وملف تثبيت أو نسخة محمولة</li></ul></div>
+<div><h3 data-ar="مشغّل كاسيت حقيقي" data-en="A real cassette deck">مشغّل كاسيت حقيقي</h3><ul><li data-ar="رف شرائط: شرائطي، ألبومات، أغاني، فنانين، مجلدات" data-en="Tape rack: my tapes, albums, songs, artists, folders">رف شرائط: شرائطي، ألبومات، أغاني، فنانين، مجلدات</li><li data-ar="اسحب الشريط من المقبض ⠿ ودخّله المشغل، أو اضغط عليه" data-en="Drag a tape by its ⠿ handle into the deck, or just tap it">اسحب الشريط من المقبض ⠿ ودخّله المشغل، أو اضغط عليه</li><li data-ar="افتح أي شريط وشوف كل مقاطعه واختار تبدأ منين" data-en="Open any tape to see all its tracks and pick where to start">افتح أي شريط وشوف كل مقاطعه واختار تبدأ منين</li><li data-ar="أزرار ميكانيكية بتنزل وتثبت، وبكرات بتلف بسرعة واقعية" data-en="Mechanical keys that sink and latch, reels that spin realistically">أزرار ميكانيكية بتنزل وتثبت، وبكرات بتلف بسرعة واقعية</li><li data-ar="مؤشرات VU حقيقية، عدّاد شريط، وزرارين السابق والتالي" data-en="Real VU meters, a tape counter, previous & next keys">مؤشرات VU حقيقية، عدّاد شريط، وزرارين السابق والتالي</li></ul></div>
+<div><h3 data-ar="صوت احترافي" data-en="Pro sound">صوت احترافي</h3><ul><li data-ar="معادل ١٠ نطاقات، و١٢ إعداد جاهز (قرآن، شرقي، صوتي…)" data-en="10-band EQ with 12 presets (Quran, Oriental, Vocal…)">معادل ١٠ نطاقات، و١٢ إعداد جاهز (قرآن، شرقي، صوتي…)</li><li data-ar="تعزيز الباص، والتوازن يمين وشمال، والمونو، وتوحيد مستوى الصوت" data-en="Bass boost, left/right balance, mono, loudness levelling">تعزيز الباص، والتوازن يمين وشمال، والمونو، وتوحيد مستوى الصوت</li><li data-ar="سرعة وطبقة صوت، وانتقال ناعم بين الأغاني، وتخطي الصمت" data-en="Speed & pitch, smooth fades between songs, skip silence">سرعة وطبقة صوت، وانتقال ناعم بين الأغاني، وتخطي الصمت</li><li data-ar="التحكم في الصوت: سلايدر أو بكرة دوّارة أو بكرة ووكمان بتكّة" data-en="Volume as a slider, a rotary knob or a Walkman wheel — with clicks">التحكم في الصوت: سلايدر أو بكرة دوّارة أو بكرة ووكمان بتكّة</li><li data-ar="مؤقت نوم بيخفّت الصوت بالتدريج" data-en="A sleep timer that fades out gently">مؤقت نوم بيخفّت الصوت بالتدريج</li></ul></div>
+<div><h3 data-ar="شرائطي والكلمات" data-en="Mixtapes & lyrics">شرائطي والكلمات</h3><ul><li data-ar="اعمل شرائطك الخاصة، وعلّم المفضلة بقلب ♥" data-en="Make your own mixtapes and mark favourites with ♥">اعمل شرائطك الخاصة، وعلّم المفضلة بقلب ♥</li><li data-ar="شرائط تلقائية: آخر ما اتشغل، والأكثر سماعًا، وأضيف حديثًا" data-en="Automatic tapes: recently played, most played, recently added">شرائط تلقائية: آخر ما اتشغل، والأكثر سماعًا، وأضيف حديثًا</li><li data-ar="كلمات الأغاني بتمشي متزامنة على شاشة المشغل" data-en="Synced lyrics scroll on the deck's display">كلمات الأغاني بتمشي متزامنة على شاشة المشغل</li><li data-ar="الكلمات من ملف ‎.lrc‎ جنب الأغنية، أو بتتجاب من النت مجانًا" data-en="From a .lrc next to the song, or found online for free">الكلمات من ملف ‎.lrc‎ جنب الأغنية، أو بتتجاب من النت مجانًا</li></ul></div>
+<div><h3 data-ar="القرآن والكتب" data-en="Quran & books">القرآن والكتب</h3><ul><li data-ar="وضع الكتب والمحاضرات: بيفتكر مكانك وسرعتك في كل ملف" data-en="Books & lectures: remembers your place and speed in every file">وضع الكتب والمحاضرات: بيفتكر مكانك وسرعتك في كل ملف</li><li data-ar="التقديم ٣٠+ ثانية والترجيع ١٥− ثانية" data-en="FF +30 s, REW −15 s">التقديم ٣٠+ ثانية والترجيع ١٥− ثانية</li><li data-ar="وضع القرآن مع التحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات أو بلا نهاية" data-en="Quran mode with memorisation: repeat a passage ×3, ×5, ×10 or forever">وضع القرآن مع التحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات أو بلا نهاية</li><li data-ar="فاصل سكوت للترديد ورا القارئ، وانتقال تلقائي للمقطع اللي بعده" data-en="A pause to recite after the reciter, then move on by itself">فاصل سكوت للترديد ورا القارئ، وانتقال تلقائي للمقطع اللي بعده</li></ul></div>
+<div><h3 data-ar="فيديو بروح VHS" data-en="Video with a VHS soul">فيديو بروح VHS</h3><ul><li data-ar="مكتبة شرائط فيديو، وأكمل المشاهدة، وشاهد لاحقًا (وتقدر تعدّلهم)" data-en="Video tape library, Continue watching and Watch later (editable)">مكتبة شرائط فيديو، وأكمل المشاهدة، وشاهد لاحقًا (وتقدر تعدّلهم)</li><li data-ar="مشاهدة متواصلة زي تيك توك: اسحب لفوق للفيديو اللي بعده" data-en="Continuous viewing like TikTok: swipe up for the next video">مشاهدة متواصلة زي تيك توك: اسحب لفوق للفيديو اللي بعده</li><li data-ar="معاينة صورة وقت التقديم، وقائمة الحلقات، والحلقة الجاية، وتخطي المقدمة" data-en="Seek preview, episode list, next-episode countdown, skip intro">معاينة صورة وقت التقديم، وقائمة الحلقات، والحلقة الجاية، وتخطي المقدمة</li><li data-ar="إيماءات للسطوع والصوت والتقديم والتكبير، والعلامات والفصول" data-en="Gestures for brightness, volume, seek & zoom; bookmarks and chapters">إيماءات للسطوع والصوت والتقديم والتكبير، والعلامات والفصول</li><li data-ar="ضبط الصورة، والوضع الليلي للصوت، وتعزيز ٢٠٠٪، وصورة داخل صورة، ولقطة شاشة" data-en="Picture adjust, night audio, 200% boost, picture-in-picture, snapshots">ضبط الصورة، والوضع الليلي للصوت، وتعزيز ٢٠٠٪، وصورة داخل صورة، ولقطة شاشة</li></ul></div>
+<div><h3 data-ar="ترجمة ومسارات" data-en="Subtitles & tracks">ترجمة ومسارات</h3><ul><li data-ar="SRT, ASS/SSA, VTT, TTML بتأثيراتها، وإصلاح العربي المكسّر تلقائيًا" data-en="SRT, ASS/SSA, VTT, TTML with styling; garbled Arabic fixed automatically">SRT, ASS/SSA, VTT, TTML بتأثيراتها، وإصلاح العربي المكسّر تلقائيًا</li><li data-ar="🔎 بحث وتحميل الترجمة أونلاين من جوه المشغل" data-en="🔎 Find and download subtitles online, right in the player">🔎 بحث وتحميل الترجمة أونلاين من جوه المشغل</li><li data-ar="ترجمتين في نفس الوقت، ومزامنة بدقة ٠٫١ ثانية، وتغيير الشكل" data-en="Two subtitles at once, 0.1 s sync, custom style">ترجمتين في نفس الوقت، ومزامنة بدقة ٠٫١ ثانية، وتغيير الشكل</li><li data-ar="إضافة مسار صوت من ملف خارجي، ومعلومات الملف كاملة" data-en="Add an external audio track; full file info (codec, resolution, bitrate)">إضافة مسار صوت من ملف خارجي، ومعلومات الملف كاملة</li></ul></div>
+<div><h3 data-ar="الملفات والخزنة" data-en="Files & vault">الملفات والخزنة</h3><ul><li data-ar="متصفح ملفات لكل المجلدات والكارت" data-en="A file browser for every folder and SD card">متصفح ملفات لكل المجلدات والكارت</li><li data-ar="إخفاء مجلدات من المكتبة، زي الواتساب" data-en="Hide folders (like WhatsApp) from the library">إخفاء مجلدات من المكتبة، زي الواتساب</li><li data-ar="🔒 خزنة خاصة بتتفتح ببصمتك أو قفل الشاشة" data-en="🔒 A private vault that opens with your fingerprint or screen lock">🔒 خزنة خاصة بتتفتح ببصمتك أو قفل الشاشة</li></ul></div>
+<div><h3 data-ar="الشبكة والتلفزيون والعربية" data-en="Network, TV & car">الشبكة والتلفزيون والعربية</h3><ul><li data-ar="روابط HLS و DASH و RTSP و RTMP، وقوائم IPTV" data-en="HLS, DASH, RTSP, RTMP links and IPTV playlists">روابط HLS و DASH و RTSP و RTMP، وقوائم IPTV</li><li data-ar="مجلدات الكمبيوتر على الواي فاي (SMB و DLNA و FTP و NFS)" data-en="Shared folders on your Wi-Fi (SMB, DLNA, FTP, NFS)">مجلدات الكمبيوتر على الواي فاي (SMB و DLNA و FTP و NFS)</li><li data-ar="بث للتلفزيون بـ Chromecast، و Android Auto" data-en="Cast to your TV with Chromecast, and Android Auto">بث للتلفزيون بـ Chromecast، و Android Auto</li><li data-ar="ويدجت كاسيت على الشاشة الرئيسية، واستكمال تلقائي مع البلوتوث" data-en="A cassette home-screen widget and Bluetooth auto-resume">ويدجت كاسيت على الشاشة الرئيسية، واستكمال تلقائي مع البلوتوث</li></ul></div>
+<div><h3 data-ar="مشاركة وأمان" data-en="Share & keep safe">مشاركة وأمان</h3><ul><li data-ar="مشاركة أي أغنية أو فيديو بـ «جسر» على طول" data-en="Share any song or video instantly with Jisr">مشاركة أي أغنية أو فيديو بـ «جسر» على طول</li><li data-ar="نسخ احتياطي: تصدير واستيراد كل حاجة في ملف واحد" data-en="Backup: export and import everything in one file">نسخ احتياطي: تصدير واستيراد كل حاجة في ملف واحد</li><li data-ar="تقرير أعطال اختياري، وجولة تعريفية مع مو" data-en="Optional crash reports and a guided tour with Mo">تقرير أعطال اختياري، وجولة تعريفية مع مو</li><li data-ar="١١ ثيم للتطبيق (فاتح وداكن وأسود تام وليل VHS وكهرماني وورق قديم وغيرهم)، و٨ أشكال للمشغل، و٧ أشكال للكاسيت، وعربي وإنجليزي" data-en="11 app themes (light, dark, AMOLED, VHS Night, Amber, Sepia and more), 8 deck skins, 7 cassette styles, Arabic & English">١١ ثيم للتطبيق (فاتح وداكن وأسود تام وليل VHS وكهرماني وورق قديم وغيرهم)، و٨ أشكال للمشغل، و٧ أشكال للكاسيت، وعربي وإنجليزي</li></ul></div>
+<div><h3 data-ar="أشكال المشغّل" data-en="The decks">أشكال المشغّل</h3><ul><li><bdi lang="en">Crimson CS-1</bdi></li><li><bdi lang="en">Mustard CS-2</bdi></li><li><bdi lang="en">Hi-Fi Silver SX-80</bdi></li><li><bdi lang="en">Midnight NX-9</bdi></li><li><bdi lang="en">Walnut W-70</bdi></li><li><bdi lang="en">Walkman WM-2</bdi></li><li><bdi lang="en">Boombox BX-85</bdi></li><li><bdi lang="en">Pastel PX-1</bdi></li></ul></div></div>
+</details>
+</div>
+</section>
 
-        <div class="tv">
-          <div class="set">
-            <div class="screen">
-              <div class="pic"></div>
-              <div class="osd tl">PLAY ▶</div>
-              <div class="osd sub" data-ar="«الشريط ده فيه أجمل ذكرياتنا»" data-en="“This tape holds our best memories”">«الشريط ده فيه أجمل ذكرياتنا»</div>
-              <div class="osd br">SP 0:42:17</div>
-            </div>
-            <div class="knobs"><i></i><i></i></div>
-          </div>
-          <div class="vhs"><span class="lbl hand" data-ar="رحلة إلى القمر · ١٩٨٨" data-en="Trip to the Moon · 1988">رحلة إلى القمر · ١٩٨٨</span><span class="vcr" style="color:#7cff6b;font-size:20px">VHS</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <h2 data-ar="كل اللي تحتاجه في مشغّل واحد" data-en="EVERYTHING IN ONE PLAYER">كل اللي تحتاجه في مشغّل واحد</h2>
-      <p class="sub" data-ar="أكتر من ٦٠ خاصية لمشغّل احترافي — بشكل عمرك ما شفته قبل كده." data-en="60+ pro-player features — in a look you've never seen before.">أكتر من ٦٠ خاصية لمشغّل احترافي — بشكل عمرك ما شفته قبل كده.</p>
-      <div class="features">
-        <div class="f reveal"><div class="spine hand" style="background:#7dd3fc;color:#23202a">NEW — Windows</div>
-          <h3 data-ar="كاسيت للويندوز" data-en="Cassette for Windows">كاسيت للويندوز</h3>
-          <ul>
-            <li data-ar="نفس كل مزايا الموبايل وبنفس الشكل على الكمبيوتر" data-en="Every phone feature, same look, on your PC">نفس كل مزايا الموبايل وبنفس الشكل على الكمبيوتر</li>
-            <li data-ar="المحركين Mo1 وMo2 جوّه البرنامج، من غير أي حاجة تتنزل" data-en="Both engines Mo1 and Mo2 built in, nothing extra to install">المحركين Mo1 وMo2 جوّه البرنامج، من غير أي حاجة تتنزل</li>
-            <li data-ar="اختصارات كيبورد زي VLC وMPC، وأزرار الميديا حتى والبرنامج في الخلفية" data-en="VLC/MPC-style shortcuts, media keys even in the background">اختصارات كيبورد زي VLC وMPC، وأزرار الميديا حتى والبرنامج في الخلفية</li>
-            <li data-ar="ميني بلاير فوق الشاشات، وأيقونة جنب الساعة والموسيقى شغالة" data-en="Always-on-top mini player, keeps playing from the tray">ميني بلاير فوق الشاشات، وأيقونة جنب الساعة والموسيقى شغالة</li>
-            <li data-ar="«فتح باستخدام كاسيت» من الملفات، ومجلدات الشبكة \\السيرفر" data-en="“Open with Cassette” from Explorer, network folders \\server">«فتح باستخدام كاسيت» من الملفات، ومجلدات الشبكة \\السيرفر</li>
-            <li data-ar="شارك بجسر للويندوز، وملف تثبيت أو نسخة محمولة" data-en="Share with Jisr for Windows; installer or portable build">شارك بجسر للويندوز، وملف تثبيت أو نسخة محمولة</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#f2b391;color:#23202a">Side A — Audio</div>
-          <h3 data-ar="مشغّل كاسيت حقيقي" data-en="A real cassette deck">مشغّل كاسيت حقيقي</h3>
-          <ul>
-            <li data-ar="رف شرائط: شرائطي، ألبومات، أغاني، فنانين، مجلدات" data-en="Tape rack: my tapes, albums, songs, artists, folders">رف شرائط: شرائطي، ألبومات، أغاني، فنانين، مجلدات</li>
-            <li data-ar="اسحب الشريط من المقبض ⠿ ودخّله المشغل، أو اضغط عليه" data-en="Drag a tape by its ⠿ handle into the deck, or just tap it">اسحب الشريط من المقبض ⠿ ودخّله المشغل، أو اضغط عليه</li>
-            <li data-ar="افتح أي شريط وشوف كل مقاطعه واختار تبدأ منين" data-en="Open any tape to see all its tracks and pick where to start">افتح أي شريط وشوف كل مقاطعه واختار تبدأ منين</li>
-            <li data-ar="أزرار ميكانيكية بتنزل وتثبت، وبكرات بتلف بسرعة واقعية" data-en="Mechanical keys that sink and latch, reels that spin realistically">أزرار ميكانيكية بتنزل وتثبت، وبكرات بتلف بسرعة واقعية</li>
-            <li data-ar="مؤشرات VU حقيقية، عدّاد شريط، وزرارين السابق والتالي" data-en="Real VU meters, a tape counter, previous & next keys">مؤشرات VU حقيقية، عدّاد شريط، وزرارين السابق والتالي</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#e9c46a;color:#23202a">EQ · Hi-Fi</div>
-          <h3 data-ar="صوت احترافي" data-en="Pro sound">صوت احترافي</h3>
-          <ul>
-            <li data-ar="معادل ١٠ نطاقات، و١٢ إعداد جاهز (قرآن، شرقي، صوتي…)" data-en="10-band EQ with 12 presets (Quran, Oriental, Vocal…)">معادل ١٠ نطاقات، و١٢ إعداد جاهز (قرآن، شرقي، صوتي…)</li>
-            <li data-ar="تعزيز الباص، والتوازن يمين وشمال، والمونو، وتوحيد مستوى الصوت" data-en="Bass boost, left/right balance, mono, loudness levelling">تعزيز الباص، والتوازن يمين وشمال، والمونو، وتوحيد مستوى الصوت</li>
-            <li data-ar="سرعة وطبقة صوت، وانتقال ناعم بين الأغاني، وتخطي الصمت" data-en="Speed & pitch, smooth fades between songs, skip silence">سرعة وطبقة صوت، وانتقال ناعم بين الأغاني، وتخطي الصمت</li>
-            <li data-ar="التحكم في الصوت: سلايدر أو بكرة دوّارة أو بكرة ووكمان بتكّة" data-en="Volume as a slider, a rotary knob or a Walkman wheel — with clicks">التحكم في الصوت: سلايدر أو بكرة دوّارة أو بكرة ووكمان بتكّة</li>
-            <li data-ar="مؤقت نوم بيخفّت الصوت بالتدريج" data-en="A sleep timer that fades out gently">مؤقت نوم بيخفّت الصوت بالتدريج</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#d1495b;color:#ffffff">♥ My tapes</div>
-          <h3 data-ar="شرائطي والكلمات" data-en="Mixtapes & lyrics">شرائطي والكلمات</h3>
-          <ul>
-            <li data-ar="اعمل شرائطك الخاصة، وعلّم المفضلة بقلب ♥" data-en="Make your own mixtapes and mark favourites with ♥">اعمل شرائطك الخاصة، وعلّم المفضلة بقلب ♥</li>
-            <li data-ar="شرائط تلقائية: آخر ما اتشغل، والأكثر سماعًا، وأضيف حديثًا" data-en="Automatic tapes: recently played, most played, recently added">شرائط تلقائية: آخر ما اتشغل، والأكثر سماعًا، وأضيف حديثًا</li>
-            <li data-ar="كلمات الأغاني بتمشي متزامنة على شاشة المشغل" data-en="Synced lyrics scroll on the deck's display">كلمات الأغاني بتمشي متزامنة على شاشة المشغل</li>
-            <li data-ar="الكلمات من ملف ‎.lrc‎ جنب الأغنية، أو بتتجاب من النت مجانًا" data-en="From a .lrc next to the song, or found online for free">الكلمات من ملف ‎.lrc‎ جنب الأغنية، أو بتتجاب من النت مجانًا</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#2a8c82;color:#ffffff">۞ Quran · Books</div>
-          <h3 data-ar="القرآن والكتب" data-en="Quran & books">القرآن والكتب</h3>
-          <ul>
-            <li data-ar="وضع الكتب والمحاضرات: بيفتكر مكانك وسرعتك في كل ملف" data-en="Books & lectures: remembers your place and speed in every file">وضع الكتب والمحاضرات: بيفتكر مكانك وسرعتك في كل ملف</li>
-            <li data-ar="التقديم ٣٠+ ثانية والترجيع ١٥− ثانية" data-en="FF +30 s, REW −15 s">التقديم ٣٠+ ثانية والترجيع ١٥− ثانية</li>
-            <li data-ar="وضع القرآن مع التحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات أو بلا نهاية" data-en="Quran mode with memorisation: repeat a passage ×3, ×5, ×10 or forever">وضع القرآن مع التحفيظ: كرّر المقطع ٣ أو ٥ أو ١٠ مرات أو بلا نهاية</li>
-            <li data-ar="فاصل سكوت للترديد ورا القارئ، وانتقال تلقائي للمقطع اللي بعده" data-en="A pause to recite after the reciter, then move on by itself">فاصل سكوت للترديد ورا القارئ، وانتقال تلقائي للمقطع اللي بعده</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#f4efe6;color:#23202a">VHS — Video</div>
-          <h3 data-ar="فيديو بروح VHS" data-en="Video with a VHS soul">فيديو بروح VHS</h3>
-          <ul>
-            <li data-ar="مكتبة شرائط فيديو، وأكمل المشاهدة، وشاهد لاحقًا (وتقدر تعدّلهم)" data-en="Video tape library, Continue watching and Watch later (editable)">مكتبة شرائط فيديو، وأكمل المشاهدة، وشاهد لاحقًا (وتقدر تعدّلهم)</li>
-            <li data-ar="مشاهدة متواصلة زي تيك توك: اسحب لفوق للفيديو اللي بعده" data-en="Continuous viewing like TikTok: swipe up for the next video">مشاهدة متواصلة زي تيك توك: اسحب لفوق للفيديو اللي بعده</li>
-            <li data-ar="معاينة صورة وقت التقديم، وقائمة الحلقات، والحلقة الجاية، وتخطي المقدمة" data-en="Seek preview, episode list, next-episode countdown, skip intro">معاينة صورة وقت التقديم، وقائمة الحلقات، والحلقة الجاية، وتخطي المقدمة</li>
-            <li data-ar="إيماءات للسطوع والصوت والتقديم والتكبير، والعلامات والفصول" data-en="Gestures for brightness, volume, seek & zoom; bookmarks and chapters">إيماءات للسطوع والصوت والتقديم والتكبير، والعلامات والفصول</li>
-            <li data-ar="ضبط الصورة، والوضع الليلي للصوت، وتعزيز ٢٠٠٪، وصورة داخل صورة، ولقطة شاشة" data-en="Picture adjust, night audio, 200% boost, picture-in-picture, snapshots">ضبط الصورة، والوضع الليلي للصوت، وتعزيز ٢٠٠٪، وصورة داخل صورة، ولقطة شاشة</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#3f7d3a;color:#ffffff">SUB · ترجمة</div>
-          <h3 data-ar="ترجمة ومسارات" data-en="Subtitles & tracks">ترجمة ومسارات</h3>
-          <ul>
-            <li data-ar="SRT, ASS/SSA, VTT, TTML بتأثيراتها، وإصلاح العربي المكسّر تلقائيًا" data-en="SRT, ASS/SSA, VTT, TTML with styling; garbled Arabic fixed automatically">SRT, ASS/SSA, VTT, TTML بتأثيراتها، وإصلاح العربي المكسّر تلقائيًا</li>
-            <li data-ar="🔎 بحث وتحميل الترجمة أونلاين من جوه المشغل" data-en="🔎 Find and download subtitles online, right in the player">🔎 بحث وتحميل الترجمة أونلاين من جوه المشغل</li>
-            <li data-ar="ترجمتين في نفس الوقت، ومزامنة بدقة ٠٫١ ثانية، وتغيير الشكل" data-en="Two subtitles at once, 0.1 s sync, custom style">ترجمتين في نفس الوقت، ومزامنة بدقة ٠٫١ ثانية، وتغيير الشكل</li>
-            <li data-ar="إضافة مسار صوت من ملف خارجي، ومعلومات الملف كاملة" data-en="Add an external audio track; full file info (codec, resolution, bitrate)">إضافة مسار صوت من ملف خارجي، ومعلومات الملف كاملة</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#6d597a;color:#ffffff">Files · Vault</div>
-          <h3 data-ar="الملفات والخزنة" data-en="Files & vault">الملفات والخزنة</h3>
-          <ul>
-            <li data-ar="متصفح ملفات لكل المجلدات والكارت" data-en="A file browser for every folder and SD card">متصفح ملفات لكل المجلدات والكارت</li>
-            <li data-ar="إخفاء مجلدات من المكتبة، زي الواتساب" data-en="Hide folders (like WhatsApp) from the library">إخفاء مجلدات من المكتبة، زي الواتساب</li>
-            <li data-ar="🔒 خزنة خاصة بتتفتح ببصمتك أو قفل الشاشة" data-en="🔒 A private vault that opens with your fingerprint or screen lock">🔒 خزنة خاصة بتتفتح ببصمتك أو قفل الشاشة</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#1e2a55;color:#ffffff">NET · TV · Car</div>
-          <h3 data-ar="الشبكة والتلفزيون والعربية" data-en="Network, TV & car">الشبكة والتلفزيون والعربية</h3>
-          <ul>
-            <li data-ar="روابط HLS و DASH و RTSP و RTMP، وقوائم IPTV" data-en="HLS, DASH, RTSP, RTMP links and IPTV playlists">روابط HLS و DASH و RTSP و RTMP، وقوائم IPTV</li>
-            <li data-ar="مجلدات الكمبيوتر على الواي فاي (SMB و DLNA و FTP و NFS)" data-en="Shared folders on your Wi-Fi (SMB, DLNA, FTP, NFS)">مجلدات الكمبيوتر على الواي فاي (SMB و DLNA و FTP و NFS)</li>
-            <li data-ar="بث للتلفزيون بـ Chromecast، و Android Auto" data-en="Cast to your TV with Chromecast, and Android Auto">بث للتلفزيون بـ Chromecast، و Android Auto</li>
-            <li data-ar="ويدجت كاسيت على الشاشة الرئيسية، واستكمال تلقائي مع البلوتوث" data-en="A cassette home-screen widget and Bluetooth auto-resume">ويدجت كاسيت على الشاشة الرئيسية، واستكمال تلقائي مع البلوتوث</li>
-          </ul></div>
-        <div class="f reveal"><div class="spine hand" style="background:#e76f51;color:#ffffff">Share · Safe</div>
-          <h3 data-ar="مشاركة وأمان" data-en="Share & keep safe">مشاركة وأمان</h3>
-          <ul>
-            <li data-ar="مشاركة أي أغنية أو فيديو بـ «جسر» على طول" data-en="Share any song or video instantly with Jisr">مشاركة أي أغنية أو فيديو بـ «جسر» على طول</li>
-            <li data-ar="نسخ احتياطي: تصدير واستيراد كل حاجة في ملف واحد" data-en="Backup: export and import everything in one file">نسخ احتياطي: تصدير واستيراد كل حاجة في ملف واحد</li>
-            <li data-ar="تقرير أعطال اختياري، وجولة تعريفية مع مو" data-en="Optional crash reports and a guided tour with Mo">تقرير أعطال اختياري، وجولة تعريفية مع مو</li>
-            <li data-ar="١١ ثيم للتطبيق (فاتح وداكن وأسود تام وليل VHS وكهرماني وورق قديم وغيرهم)، و٨ أشكال للمشغل، و٧ أشكال للكاسيت، وعربي وإنجليزي" data-en="11 app themes (light, dark, AMOLED, VHS Night, Amber, Sepia and more), 8 deck skins, 7 cassette styles, Arabic & English">١١ ثيم للتطبيق (فاتح وداكن وأسود تام وليل VHS وكهرماني وورق قديم وغيرهم)، و٨ أشكال للمشغل، و٧ أشكال للكاسيت، وعربي وإنجليزي</li>
-          </ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="engines reveal">
-        <div><h3>MO1</h3><p data-ar="محرك سريع وموفّر للبطارية، ممتاز لـ MP4 و WebM والبث والصوتيات." data-en="Fast and battery-friendly — great for MP4, WebM, streams and audio.">محرك سريع وموفّر للبطارية، ممتاز لـ MP4 و WebM والبث والصوتيات.</p></div>
-        <div class="plus">+</div>
-        <div><h3>MO2</h3><p data-ar="للصيغ الصعبة والنادرة وترجمة ASS بكل تأثيراتها. كاسيت بيختار المحرك المناسب لكل ملف، ولو واحد فشل التاني بيكمّل — وكلاهما مبني على محركات ميديا مفتوحة المصدر." data-en="For tough and rare formats and fully styled ASS subtitles. Cassette picks the right engine per file and switches if one fails — both built on open-source media engines.">للصيغ الصعبة والنادرة وترجمة ASS بكل تأثيراتها. كاسيت بيختار المحرك المناسب لكل ملف، ولو واحد فشل التاني بيكمّل — وكلاهما مبني على محركات ميديا مفتوحة المصدر.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 data-ar="اختار شكل المشغل" data-en="PICK YOUR DECK">اختار شكل المشغل</h2>
-      <p class="sub" data-ar="ثمانية موديلات مستوحاة من أجهزة الثمانينات." data-en="Eight models inspired by 80s hardware.">ثمانية موديلات مستوحاة من أجهزة الثمانينات.</p>
-      <div class="skins" id="skins"></div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
-      <h2 data-ar="التثبيت في دقيقة" data-en="INSTALL IN A MINUTE">التثبيت في دقيقة</h2>
-      <p class="sub" data-ar="كاسيت بيتوزّع من هنا مباشرة: ملف APK للأندرويد، وملف تثبيت أو نسخة محمولة للويندوز." data-en="Cassette is distributed here: an APK for Android, an installer or a portable build for Windows.">كاسيت بيتوزّع من هنا مباشرة: ملف APK للأندرويد، وملف تثبيت أو نسخة محمولة للويندوز.</p>
-      <div class="steps">
-        <div class="step reveal"><p data-ar="اضغط «تحميل لأندرويد» — الموقع بيختار النسخة المناسبة لجهازك." data-en="Tap “Download for Android” — the site picks the right build for your device.">اضغط «تحميل لأندرويد» — الموقع بيختار النسخة المناسبة لجهازك.</p></div>
-        <div class="step reveal"><p data-ar="افتح الملف، ولو طلب «السماح بالتثبيت من هذا المصدر» وافق." data-en="Open the file; if asked to “allow installs from this source”, allow it.">افتح الملف، ولو طلب «السماح بالتثبيت من هذا المصدر» وافق.</p></div>
-        <div class="step reveal"><p data-ar="افتح كاسيت واسمح بالوصول للصوتيات والفيديو والإشعارات." data-en="Open Cassette and allow access to audio, video and notifications.">افتح كاسيت واسمح بالوصول للصوتيات والفيديو والإشعارات.</p></div>
-        <div class="step reveal"><p data-ar="على الويندوز، الأسهل: ثبّت كاسيت من Microsoft Store — من غير أي تحذير، وبيتحدّث من المتجر نفسه." data-en="On Windows, the easiest way: install Cassette from the Microsoft Store — no warnings, and it updates through the Store.">على الويندوز، الأسهل: ثبّت كاسيت من Microsoft Store — من غير أي تحذير، وبيتحدّث من المتجر نفسه.</p></div>
-        <div class="step reveal"><p data-ar="أو من الموقع: نزّل ملف Setup.exe وشغّله (لو ظهر «Windows protected your PC» دوس More info ثم Run anyway)، أو النسخة المحمولة Portable.zip من غير تثبيت." data-en="Or from this site: run the Setup.exe (if “Windows protected your PC” appears, click More info → Run anyway), or unzip the Portable.zip — no install.">على الويندوز: نزّل ملف Setup.exe وشغّله (لو ظهر «Windows protected your PC» دوس More info ثم Run anyway)، أو النسخة المحمولة Portable.zip من غير تثبيت.</p></div>
-        <div class="step reveal"><p data-ar="التحديثات بتوصلك جوّه التطبيق (نسخة المتجر بتتحدّث من المتجر) وبتتثبت فوق القديمة." data-en="Updates arrive inside the app (the Store version updates through the Store) and install over the old one.">التحديثات بتوصلك جوّه التطبيق (نسخة المتجر بتتحدّث من المتجر) وبتتثبت فوق القديمة.</p></div>
-      </div>
-      <div class="files" id="files"></div>
-    </div>
-  </section>
+<section class="get dark" id="install">
+<svg class="rb run" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M97 0V100"/><path class="b2" d="M97 0V100"/><path class="b3" d="M97 0V100"/></svg>
+<div class="in">
+<h2 data-ar="خُد نسختك" data-en="Get your copy">خُد نسختك</h2>
+<div class="boxes">
+<div class="box">
+<h3 data-ar="أندرويد" data-en="Android">أندرويد</h3>
+<ol>
+<li data-ar="دوس على الزرار، والموقع هيختار النسخة المناسبة لموبايلك." data-en="Tap the button; the site picks the right build for your phone.">دوس على الزرار، والموقع هيختار النسخة المناسبة لموبايلك.</li>
+<li data-ar="افتح الملف، ولو طلب «السماح بالتثبيت من هذا المصدر» وافق." data-en="Open the file. If asked to “allow installs from this source”, allow it.">افتح الملف، ولو طلب «السماح بالتثبيت من هذا المصدر» وافق.</li>
+<li data-ar="افتح كاسيت واسمحله يشوف الأغاني والفيديوهات." data-en="Open Cassette and let it see your songs and videos.">افتح كاسيت واسمحله يشوف الأغاني والفيديوهات.</li>
+</ol>
+<a class="btn red" id="dl2" href="https://github.com/iegy/mp/releases/latest/download/Cassette.apk" data-ar="نزّله على الأندرويد" data-en="Download for Android">نزّله على الأندرويد</a>
+</div>
+<div class="box">
+<h3 data-ar="ويندوز" data-en="Windows">ويندوز</h3>
+<div>
+<p data-ar="الأسهل من المتجر: من غير أي تحذير، وبيتحدّث لوحده." data-en="The Store is easiest: no warnings, and it updates itself.">الأسهل من المتجر: من غير أي تحذير، وبيتحدّث لوحده.</p>
+<p data-ar="ولو نزّلت ملف التثبيت وظهرلك «Windows protected your PC»، دوس More info وبعدها Run anyway. والنسخة المحمولة بتشتغل من غير تثبيت." data-en="If you use the installer and see “Windows protected your PC”, click More info, then Run anyway. The portable build runs without installing.">ولو نزّلت ملف التثبيت وظهرلك «Windows protected your PC»، دوس More info وبعدها Run anyway. والنسخة المحمولة بتشتغل من غير تثبيت.</p>
+</div>
+<a class="btn teal" href="https://apps.microsoft.com/detail/9pb2kkqs6ql5" target="_blank" rel="noopener" data-ar="للويندوز من Microsoft Store" data-en="Windows, from Microsoft Store">للويندوز من Microsoft Store</a>
+<div class="also"><a id="dlwin" href="https://github.com/iegy/mp/releases/latest/download/Cassette-Windows-Setup.exe" data-ar="ملف التثبيت المباشر" data-en="Direct installer">ملف التثبيت المباشر</a><a id="dlport" href="https://github.com/iegy/mp/releases/latest" data-ar="النسخة المحمولة" data-en="Portable build">النسخة المحمولة</a></div>
+</div>
+</div>
+<details class="files" id="filesbox" hidden>
+<summary data-ar="كل النسخ وأحجامها" data-en="All builds and sizes">كل النسخ وأحجامها</summary>
+<div id="files"></div>
+</details>
+<p class="note" data-ar="التحديثات بتوصلك جوّه التطبيق وبتتثبت فوق القديمة، ونسخة المتجر بتتحدّث من المتجر." data-en="Updates arrive inside the app and install over the old version. The Store version updates through the Store.">التحديثات بتوصلك جوّه التطبيق وبتتثبت فوق القديمة، ونسخة المتجر بتتحدّث من المتجر.</p>
+</div>
+</section>
+<div class="get-end"><svg class="rb " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M97 -1 C97 90 50 20 50 101"/><path class="b2" d="M97 -1 C97 90 50 20 50 101"/><path class="b3" d="M97 -1 C97 90 50 20 50 101"/></svg></div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <svg class="mo" viewBox="0 0 108 108" aria-hidden="true"><use href="#mohead"/></svg>
-    <div>
-      <div><b class="brand" style="font-size:22px;color:var(--ink)">CASSETTE</b> · <span data-ar="من تطوير محمد حسين" data-en="Made by Mohammed Hussein">من تطوير محمد حسين</span></div>
-      <div><span data-ar="مشاكل أو اقتراحات؟" data-en="Bugs or ideas?">مشاكل أو اقتراحات؟</span> <a href="mailto:info@iegy.net">info@iegy.net</a></div>
-      <div class="links">
-        <a href="https://iegy.net">iegy.net</a>
-        <a href="https://iegy.net/H" data-ar="متصفح حصن" data-en="Hisn Browser">متصفح حصن</a>
-        <a href="https://iegy.net/jisr" data-ar="جسر لنقل الملفات" data-en="Jisr file sharing">جسر لنقل الملفات</a>
-        <a href="https://github.com/iegy/mp/releases" data-ar="كل الإصدارات" data-en="All releases">كل الإصدارات</a>
-        <a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
-      </div>
-    </div>
-  </div>
+<footer class="dark">
+<svg viewBox="0 0 620 380" role="img" aria-label="Mo winding the tape with a pencil">
+<path d="M310 -6V120" stroke="#7A3B1F" stroke-width="28"/><path d="M310 -6V120" stroke="#C77A45" stroke-width="2"/>
+<g transform="translate(-6 34)"><path d="M118 62V34" stroke="#FFF3D6" stroke-width="6"/><circle cx="118" cy="28" r="12" fill="#F2B71F"/><rect x="38" y="62" width="160" height="112" rx="20" fill="#7C8A3E" stroke="#55611F" stroke-width="6"/><rect x="54" y="78" width="128" height="78" rx="10" fill="#15201A"/><path d="M84 116 q10 -14 20 0 M132 116 q10 -14 20 0 M100 134 q18 14 36 0" fill="none" stroke="#9BE27A" stroke-width="6" stroke-linecap="round"/><rect x="102" y="174" width="32" height="16" fill="#55611F"/><rect x="58" y="188" width="120" height="110" rx="18" fill="#7C8A3E" stroke="#55611F" stroke-width="6"/><rect x="76" y="212" width="84" height="54" rx="6" fill="#FFF3D6"/><rect x="82" y="218" width="72" height="16" fill="#C9252D"/><rect x="92" y="240" width="52" height="16" rx="8" fill="#2A1233"/><circle cx="104" cy="248" r="5" fill="#FFF3D6"/><circle cx="132" cy="248" r="5" fill="#FFF3D6"/><rect x="46" y="300" width="144" height="38" rx="19" fill="#0E6466"/><circle cx="68" cy="319" r="10" fill="#FFF3D6"/><circle cx="100" cy="319" r="10" fill="#FFF3D6"/><circle cx="136" cy="319" r="10" fill="#FFF3D6"/><circle cx="168" cy="319" r="10" fill="#FFF3D6"/></g>
+<circle cx="310" cy="222" r="124" fill="#7A3B1F"/><g fill="none" stroke="#C77A45" stroke-width="2"><circle cx="310" cy="222" r="110"/><circle cx="310" cy="222" r="94"/><circle cx="310" cy="222" r="78"/></g>
+<g id="reelC"><circle cx="310" cy="222" r="60" fill="#FFF3D6"/><circle cx="310" cy="222" r="38" fill="#2A1233"/><g stroke="#FFF3D6" stroke-width="12" stroke-linecap="round"><path d="M310 180V198"/><path d="M310 246V264"/><path d="M273.600 201L289.200 210"/><path d="M330.800 234L346.400 243"/><path d="M273.600 243L289.200 234"/><path d="M330.800 210L346.400 201"/></g></g>
+<path d="M164 252 C200 292 240 262 292 236" fill="none" stroke="#55611F" stroke-width="22" stroke-linecap="round"/>
+<g transform="translate(310 222) rotate(-28)"><path d="M-34 0 L-4 -15 V15 Z" fill="#FFE0A6"/><path d="M-34 0 L-22 -6 V6 Z" fill="#15201A"/><rect x="-4" y="-15" width="246" height="30" fill="#F2B71F"/><rect x="-4" y="-5" width="246" height="10" fill="#E2851A"/><rect x="242" y="-15" width="22" height="30" fill="#FFF3D6"/><rect x="264" y="-15" width="30" height="30" rx="8" fill="#E8748A"/></g>
+<circle cx="296" cy="234" r="19" fill="#7C8A3E" stroke="#55611F" stroke-width="5"/>
+</svg>
+<p class="end" data-ar="الشريط خلص. لفّه بالقلم واسمعه تاني." data-en="End of the tape. Wind it back with a pencil.">الشريط خلص. لفّه بالقلم واسمعه تاني.</p>
+<button type="button" class="rewind" id="rewind" data-ar="لفّ الشريط من الأول" data-en="Rewind to the start">لفّ الشريط من الأول</button>
+<div class="links">
+<a href="https://iegy.net" data-ar="من تطوير محمد حسين" data-en="Made by Mohammed Hussein">من تطوير محمد حسين</a>
+<a href="https://iegy.net/H" data-ar="متصفح حصن" data-en="Hisn Browser">متصفح حصن</a>
+<a href="https://iegy.net/jisr" data-ar="جسر لنقل الملفات" data-en="Jisr file sharing">جسر لنقل الملفات</a>
+<a href="https://github.com/iegy/mp/releases" data-ar="كل الإصدارات" data-en="All releases">كل الإصدارات</a>
+<a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+<a href="mailto:info@iegy.net" data-ar="مشكلة أو اقتراح" data-en="Bugs or ideas">مشكلة أو اقتراح</a>
+</div>
 </footer>
 
 <script>
 (function(){
-  // ---- language ----
-  // ?lang=en / ?lang=ar first, then the visitor's own choice, then the browser's language.
-  var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
-  var saved = null;
+  function $(id){ return document.getElementById(id); }
+
+  // ---- language: ?lang=en / ?lang=ar first, then the visitor's own choice, then the browser's ----
+  var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1], saved = null;
   try { saved = localStorage.getItem('cassette-lang'); } catch(e) {}
   var lang = q || saved || ((navigator.language || 'ar').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
   function applyLang(l){
@@ -451,115 +380,111 @@ footer .links a{text-decoration:none;background:#1f1e25;border:1px solid var(--l
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-ar]').forEach(function(el){ el.textContent = el.getAttribute('data-' + l); });
-    document.getElementById('lang').textContent = l === 'ar' ? 'English' : 'العربية';
+    $('lang').textContent = l === 'ar' ? 'English' : 'العربية';
+    $('lang').lang = l === 'ar' ? 'en' : 'ar';
     document.title = l === 'ar' ? 'كاسيت — Cassette Player' : 'Cassette — Retro Media Player for Android and Windows';
     try { localStorage.setItem('cassette-lang', l); } catch(e) {}
-    renderFiles();
+    tune(at); renderFiles(); renderVersion();
   }
-  document.getElementById('lang').onclick = function(){ applyLang(lang === 'ar' ? 'en' : 'ar'); };
+  $('lang').onclick = function(){ applyLang(lang === 'ar' ? 'en' : 'ar'); };
 
-  // ---- deck / tv switch ----
-  var stage = document.getElementById('stage');
-  document.querySelectorAll('.switch button').forEach(function(b){
-    b.onclick = function(){
-      document.querySelectorAll('.switch button').forEach(function(x){ x.classList.toggle('on', x === b); });
-      stage.classList.toggle('mode-video', b.getAttribute('data-mode') === 'video');
-    };
-  });
+  // ---- the television ----
+  var at = 0, tv = [
+    { c:['#F08A3C','#FFE36B',110,120,'#A5402B','#1C7F86'],
+      ar:['أفلام','أفلام بروح الفيديو','«الشريط ده فيه أجمل ذكرياتنا»',['مكتبة شرايط فيديو، وكمّل من مكان ما وقفت','اسحب لفوق للفيديو اللي بعده','معاينة بالصورة وإنت بتقدّم','الحلقة الجاية وتخطي المقدمة','صورة داخل صورة ولقطة شاشة']],
+      en:['Films','Films with a VHS soul','“This tape holds our best memories”',['A video tape library that resumes where you stopped','Swipe up for the next video','Picture preview while you seek','Next episode and skip intro','Picture-in-picture and snapshots']] },
+    { c:['#243A7C','#FFF3D6',96,76,'#16224F','#1B4C86'],
+      ar:['ترجمة','ترجمة مظبوطة','ترجمتين مع بعض، وبالشكل اللي يريّحك',['SRT و ASS و VTT و TTML بتأثيراتها','بيصلّح العربي المكسّر لوحده','دوّر على الترجمة ونزّلها من جوّه المشغّل','ترجمتين في نفس الوقت، ومزامنة بدقة ٠٫١ ثانية','ضيف مسار صوت من ملف خارجي']],
+      en:['Subtitles','Subtitles that behave','Two subtitles at once, styled your way',['SRT, ASS, VTT and TTML with their styling','Fixes garbled Arabic by itself','Find and download subtitles inside the player','Two subtitles at once, 0.1 s sync','Add an audio track from another file']] },
+    { c:['#8CCDC4','#F2B71F',330,70,'#5C8A3E','#0E6466'],
+      ar:['شبكة','الشبكة والتلفزيون والعربية','من الموبايل للتلفزيون على طول',['ابعت الفيديو للتلفزيون بالـ Chromecast','مجلدات الكمبيوتر على الواي فاي','روابط البث وقوائم IPTV','Android Auto في العربية','ويدجت كاسيت على الشاشة الرئيسية']],
+      en:['Network','Network, TV and car','Straight from your phone to the TV',['Cast video to the TV with Chromecast','Your PC folders over Wi-Fi','Stream links and IPTV lists','Android Auto in the car','A cassette widget for your home screen']] },
+    { c:['#4A2358','#E8748A',120,96,'#2A1233','#6B2F5E'],
+      ar:['خزنة','ملفاتك وخزنتك','محدش هيشوف الشريط ده غيرك',['متصفح لكل المجلدات والكارت','خزنة بتفتح ببصمتك أو قفل الشاشة','اخفي أي مجلد من المكتبة','شارك أي ملف بجسر على طول','نسخة احتياطية من كل حاجة في ملف واحد']],
+      en:['Vault','Your files and your vault','Nobody sees this tape but you',['Browse every folder and SD card','A vault that opens with your fingerprint or screen lock','Hide any folder from the library','Share any file with Jisr','Back up everything into one file']] }
+  ];
+  function tune(i){
+    var t = tv[i], x = t[lang], c = t.c, changed = i !== at; at = i;
+    document.querySelectorAll('[data-tv]').forEach(function(el){
+      var k = +el.getAttribute('data-tv'); el.setAttribute(el.getAttribute('data-at') || 'fill', c[k]);
+    });
+    $('sun').setAttribute('cx', c[2]); $('sun').setAttribute('cy', c[3]);
+    $('tv-title').textContent = x[1]; $('tv-sub').textContent = x[2];
+    $('tv-items').replaceChildren.apply($('tv-items'), x[3].map(function(s){ var li = document.createElement('li'); li.textContent = s; return li; }));
+    var k = $('knobs');
+    if (!k.children.length) tv.forEach(function(_, n){ var b = document.createElement('button'); b.type = 'button'; b.onclick = function(){ tune(n); }; k.appendChild(b); });
+    [].forEach.call(k.children, function(b, n){ b.textContent = tv[n][lang][0]; b.setAttribute('aria-pressed', n === i); });
+    if (changed) { var s = $('screen'); s.classList.remove('zap'); void s.offsetWidth; s.classList.add('zap'); }
+  }
 
-  // ---- playful deck ----
-  var deck = document.getElementById('deck'), play = document.getElementById('play');
-  var secs = 132, playing = true;
-  var tapes = [['Queen — Bohemian Rhapsody','#c8323b'],['فيروز — بحبك يا لبنان','#1e2a55'],['Daft Punk — One More Time','#e9c46a'],['محمد منير — شبابيك','#2a9d8f']];
-  var ti = 0;
-  play.onclick = function(){ playing = !playing; play.classList.toggle('on', playing); deck.classList.toggle('paused', !playing); };
-  document.getElementById('stop').onclick = function(){
-    ti = (ti + 1) % tapes.length; secs = 0;
-    var svg = document.querySelector('.bay svg.tape');
-    svg.style.animation = 'none'; void svg.offsetWidth; svg.style.animation = '';
-    document.getElementById('tapeTitle').textContent = tapes[ti][0];
-    document.getElementById('label').setAttribute('fill', tapes[ti][1]);
-    document.getElementById('lcd').textContent = '0' + (ti + 1) + '/12 · ' + tapes[ti][0];
-    if (!playing) play.onclick();
-  };
-  setInterval(function(){
-    if (!playing) return;
-    secs++;
-    var m = Math.floor(secs/60), s = secs%60;
-    document.getElementById('counter').textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-    var p = Math.min(secs/355, 1);
-    document.getElementById('packL').setAttribute('r', (18 + 26*Math.sqrt(1-p)).toFixed(1));
-    document.getElementById('packR').setAttribute('r', (18 + 26*Math.sqrt(p)).toFixed(1));
-  }, 1000);
-
-  // ---- skins ----
-  var skins = [['Crimson CS-1','#b8262f','#7e151c','#c9c7e2','#f2a93b','#f1eee8'],['Mustard CS-2','#e2a72e','#b27a12','#2d2b30','#e5482f','#26252a'],['Hi-Fi Silver SX-80','#c7cbd1','#8e939b','#2b2c30','#2ea3f2','#e9e4d8'],['Midnight NX-9','#1f2430','#12151c','#39404f','#7fd1b9','#2f3440'],['Walnut W-70','#efe5cf','#cdbf9e','#6b4a32','#d9572b','#f6f0e2'],['Walkman WM-2','#2f5d9e','#1c3c6e','#d9dce2','#f2a93b','#f1eee8'],['Boombox BX-85','#2a2a2e','#111113','#b9bec6','#e5482f','#1c1c20'],['Pastel PX-1','#f4b6c2','#d98ca0','#fff6ec','#7fc8a9','#fffbf5']];
-  document.getElementById('skins').innerHTML = skins.map(function(s){
-    return '<div class="skin"><div class="mini"><div class="b" style="background:linear-gradient('+s[1]+','+s[2]+')"><div class="w"><span style="background:'+s[5]+'"></span></div></div><div class="p" style="background:'+s[3]+'"><i style="background:'+s[4]+'"></i><i style="background:#ddd"></i><i style="background:#ddd"></i><i style="background:#ddd"></i></div></div><b>'+s[0]+'</b></div>';
-  }).join('');
-
-  // ---- reveal on scroll ----
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12}) : null;
-  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+  // ---- reels: they turn by themselves, and faster while you scroll ----
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), angle = 0, push = 0, last = scrollY, raf = 0;
+  var reels = [['reelA',228,231],['reelB',532,231],['reelC',310,222]].map(function(r){ return { el:$(r[0]), at:' ' + r[1] + ' ' + r[2] + ')', on:true }; });
+  if ('IntersectionObserver' in window) reels.forEach(function(r){ new IntersectionObserver(function(e){ r.on = e[e.length-1].isIntersecting; }).observe(r.el); });
+  addEventListener('scroll', function(){ push = Math.max(-14, Math.min(14, push + (scrollY - last) * .06)); last = scrollY; }, {passive:true});
+  function turn(){
+    angle += .7 + push; push *= .92;
+    reels.forEach(function(r){ if (r.on) r.el.setAttribute('transform', 'rotate(' + (-angle % 360).toFixed(1) + r.at); });
+    raf = requestAnimationFrame(turn);
+  }
+  function motion(){ cancelAnimationFrame(raf); if (!calm.matches) raf = requestAnimationFrame(turn); }
+  if (calm.addEventListener) calm.addEventListener('change', motion);
+  motion();
+  $('rewind').onclick = function(){ scrollTo({ top:0, behavior: calm.matches ? 'auto' : 'smooth' }); };
 
   // ---- latest release + smart download ----
-  var assets = [], version = '';
+  var assets = [], version = '', size = 0;
   var labels = {
-    'arm64-v8a': ['أغلب الأجهزة الحديثة (64-بت) — اختار ده لو مش متأكد','Most modern devices (64-bit) — pick this if unsure'],
+    'arm64-v8a': ['أغلب الأجهزة الحديثة (64-بت). اختار ده لو مش متأكد','Most modern devices (64-bit). Pick this if unsure'],
     'armeabi-v7a': ['الأجهزة القديمة (32-بت)','Older devices (32-bit)'],
-    'x86_64': ['المحاكيات وأجهزة Intel','Emulators & Intel devices'],
+    'x86_64': ['المحاكيات وأجهزة Intel','Emulators and Intel devices'],
     'universal': ['يشتغل على أي جهاز (حجم أكبر)','Works on any device (bigger)'],
-    'Windows-x64-Setup': ['ويندوز 10 و11 — ملف تثبيت (اختار ده لو مش متأكد)','Windows 10 & 11 — installer (pick this if unsure)'],
-    'Windows-x64-Portable': ['ويندوز — نسخة محمولة من غير تثبيت (فك الضغط وشغّل Cassette.exe)','Windows — portable, no install (unzip and run Cassette.exe)']
+    'Windows-x64-Setup': ['ويندوز 10 و11، ملف تثبيت','Windows 10 and 11, installer'],
+    'Windows-x64-Portable': ['ويندوز، نسخة محمولة: فك الضغط وشغّل Cassette.exe','Windows, portable: unzip and run Cassette.exe']
   };
   var isWin = /Windows NT/i.test(navigator.userAgent);
   // On a PC the Microsoft Store button is the main one.
-  if (isWin) { document.getElementById('dlstore').className = 'btn primary'; document.getElementById('dl').className = 'btn ghost'; }
+  if (isWin) { $('dlstore').className = 'btn red'; $('dl').className = 'btn'; $('download').insertBefore($('dlstore'), $('dl')); }
   function abiOf(name){ for (var k in labels) if (name.indexOf(k) >= 0) return k; return ''; }
-  function mb(b){ return (b/1048576).toFixed(1) + ' MB'; }
+  function mb(b){ return (b/1048576).toFixed(1) + '\u00a0MB'; }
+  function renderVersion(){
+    if (!version) return;
+    var v = version.replace(/^v/, '');
+    $('ver').textContent = lang === 'ar' ? 'الإصدار \u2068' + v + '\u2069، حجمه \u2068' + mb(size) + '\u2069.' : 'Version ' + v + ', ' + mb(size) + '.';
+  }
   function renderFiles(){
-    var box = document.getElementById('files');
-    if (!assets.length) { box.innerHTML = ''; return; }
-    box.innerHTML = assets.map(function(a){
-      var k = abiOf(a.name), l = labels[k] ? labels[k][lang === 'ar' ? 0 : 1] : a.name;
-      return '<a href="'+a.browser_download_url+'"><span><b>'+a.name+'</b><br><small style="color:#a6a1b2">'+l+'</small></span><span>'+mb(a.size)+'</span></a>';
-    }).join('');
+    $('filesbox').hidden = !assets.length;
+    $('files').replaceChildren.apply($('files'), assets.map(function(a){
+      var k = abiOf(a.name), row = document.createElement('a'), l = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'), m = document.createElement('span');
+      row.href = a.browser_download_url; b.textContent = a.name; s.textContent = labels[k] ? labels[k][lang === 'ar' ? 0 : 1] : ''; m.textContent = mb(a.size);
+      l.appendChild(b); l.appendChild(s); row.appendChild(l); row.appendChild(m); return row;
+    }));
   }
-  function pick(arch){
-    var want = arch === '32' ? 'armeabi-v7a' : arch === 'x86' ? 'x86_64' : 'arm64-v8a';
-    var apks = assets.filter(function(a){ return /\.apk$/.test(a.name); });
-    return apks.filter(function(a){ return a.name.indexOf(want) >= 0; })[0] || apks.filter(function(a){ return a.name.indexOf('universal') >= 0; })[0] || apks[0];
-    return assets.filter(function(a){ return a.name.indexOf(want) >= 0; })[0] || assets.filter(function(a){ return a.name.indexOf('universal') >= 0; })[0] || assets[0];
-  }
+  function find(part){ return assets.filter(function(a){ return a.name.indexOf(part) >= 0; })[0]; }
   function setButton(arch){
-    var a = pick(arch); if (!a) return;
-    if (isWin) { var wa = assets.filter(function(x){ return /Setup\.exe$/.test(x.name); })[0]; if (wa) { document.querySelector('#meta .vcr').textContent = version + ' · ' + mb(wa.size); document.getElementById('dl').href = a.browser_download_url; return; } }
-    var dl = document.getElementById('dl'); dl.href = a.browser_download_url;
-    document.querySelector('#meta .vcr').textContent = version + ' · ' + mb(a.size);
+    var a = find(arch === '32' ? 'armeabi-v7a' : arch === 'x86' ? 'x86_64' : 'arm64-v8a') || find('universal');
+    if (!a) return;
+    $('dl').href = $('dl2').href = a.browser_download_url;
+    size = isWin && find('Windows-x64-Setup') ? find('Windows-x64-Setup').size : a.size;
+    renderVersion();
   }
   fetch('https://api.github.com/repos/iegy/mp/releases/latest').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (!j) return;
     version = j.tag_name;
-    var all = j.assets || [];
-    var win = all.filter(function(a){ return /Windows-x64-Setup\.exe$/.test(a.name); })[0];
-    if (win) {
-      var w = document.getElementById('dlwin'); w.href = win.browser_download_url;
-      // On a PC the Windows button becomes the main one.
-      if (isWin) { w.className = 'btn ghost'; document.getElementById('dl').className = 'btn ghost'; }
-    }
-    assets = all.filter(function(a){ return /\.apk$/.test(a.name) || /Windows-x64-(Setup\.exe|Portable\.zip)$/.test(a.name); })
-      .sort(function(a,b){ var o=['Windows-x64-Setup','Windows-x64-Portable','arm64-v8a','armeabi-v7a','x86_64','universal']; if (!isWin) o = o.slice(2).concat(o.slice(0,2)); return o.indexOf(abiOf(a.name)) - o.indexOf(abiOf(b.name)); });
+    var order = ['arm64-v8a','armeabi-v7a','x86_64','universal'], win = ['Windows-x64-Setup','Windows-x64-Portable'];
+    order = isWin ? win.concat(order) : order.concat(win);
+    assets = (j.assets || []).filter(function(a){ return abiOf(a.name); }).sort(function(a,b){ return order.indexOf(abiOf(a.name)) - order.indexOf(abiOf(b.name)); });
+    if (find('Windows-x64-Setup')) $('dlwin').href = find('Windows-x64-Setup').browser_download_url;
+    if (find('Windows-x64-Portable')) $('dlport').href = find('Windows-x64-Portable').browser_download_url;
     renderFiles();
-    var arch = '64';
-    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-      navigator.userAgentData.getHighEntropyValues(['architecture','bitness']).then(function(v){
-        if (v.architecture === 'x86') arch = 'x86'; else if (v.bitness === '32') arch = '32';
-        setButton(arch);
+    var arch = '64', ua = navigator.userAgent, hints = navigator.userAgentData;
+    // Only an Android device tells us which APK it needs; a PC gets the common one.
+    if (!/Android/i.test(ua)) return setButton(arch);
+    if (hints && hints.getHighEntropyValues) {
+      hints.getHighEntropyValues(['architecture','bitness']).then(function(v){
+        setButton(v.architecture === 'x86' ? 'x86' : v.bitness === '32' ? '32' : arch);
       }).catch(function(){ setButton(arch); });
-    } else {
-      if (/x86_64|Intel/i.test(navigator.userAgent) && /Android/i.test(navigator.userAgent)) arch = 'x86';
-      setButton(arch);
-    }
+    } else setButton(/x86_64|Intel/i.test(ua) ? 'x86' : arch);
   }).catch(function(){});
 
   applyLang(lang);
